@@ -1,0 +1,2308 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kestrel Trade — Live Multi-Asset Terminal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gain': '#116A3C',
+        'on-gain': '#FFFFFF',
+        'gain-container': '#D8F5E5',
+        'on-gain-container': '#093B20',
+        'loss': '#BA1A1A',
+        'on-loss': '#FFFFFF',
+        'loss-container': '#FFDAD6',
+        'on-loss-container': '#690005',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#451A03',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-tint': '#DCE1FF',
+        'light-on-primary-tint': '#001551',
+        'light-secondary': '#A73A00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBCE',
+        'light-on-secondary-container': '#571A00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#690005',
+        'light-background': '#F7FAFE',
+        'light-on-background': '#181C1F',
+        'light-surface': '#F7FAFE',
+        'light-surface-dim': '#D7DADE',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F8',
+        'light-surface-container': '#EBEEF2',
+        'light-surface-container-high': '#E5E8EC',
+        'light-surface-container-highest': '#E0E3E7',
+        'light-on-surface': '#181C1F',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2D3134',
+        'light-inverse-on-surface': '#EEF1F5',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '15px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Geist:wght@400;500;600&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Global Top Navigation & Portfolio Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-md">
+      <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+
+        <!-- Brand & Live Feed Status -->
+        <div class="flex items-center gap-gutter-lg">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded-sm bg-light-primary text-light-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">candlestick_chart</span>
+            </div>
+            <div>
+              <span class="font-headline text-headline-md text-light-on-surface block leading-none">Kestrel Trade</span>
+              <span class="font-mono text-mono-sm text-gain flex items-center gap-1 mt-0.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-gain inline-block"></span>
+                LIVE FEED · 18ms
+              </span>
+            </div>
+          </div>
+
+          <!-- Asset Class Quick Filter & In-Page View Switcher -->
+          <nav aria-label="Market categories" class="hidden lg:flex items-center gap-gutter-xs p-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant" id="header-category-tabs">
+            <button type="button" data-cat="All" class="cat-tab px-3 py-1 rounded-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-md transition-colors duration-state-change">All Markets</button>
+            <button type="button" data-cat="Crypto" class="cat-tab px-3 py-1 rounded-sm text-light-on-surface-variant font-label text-label-md hover:text-light-on-surface transition-colors duration-state-change">Crypto</button>
+            <button type="button" data-cat="Stocks" class="cat-tab px-3 py-1 rounded-sm text-light-on-surface-variant font-label text-label-md hover:text-light-on-surface transition-colors duration-state-change">Stocks</button>
+            <button type="button" data-cat="Metals" class="cat-tab px-3 py-1 rounded-sm text-light-on-surface-variant font-label text-label-md hover:text-light-on-surface transition-colors duration-state-change">Metals</button>
+            <button type="button" data-cat="Forex" class="cat-tab px-3 py-1 rounded-sm text-light-on-surface-variant font-label text-label-md hover:text-light-on-surface transition-colors duration-state-change">Forex</button>
+            <span class="w-px h-4 bg-light-outline-variant mx-1"></span>
+            <button type="button" id="nav-view-portfolio" class="px-3 py-1 rounded-sm text-light-on-surface-variant font-label text-label-md hover:text-light-primary transition-colors duration-state-change">Portfolio Analytics</button>
+          </nav>
+        </div>
+
+        <!-- Live Portfolio Summary & Wallet / Gateway Actions -->
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <div class="flex items-center gap-gutter-lg px-gutter-md py-1.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant">
+            <div>
+              <span class="block text-label-sm text-light-on-surface-variant">Total Equity</span>
+              <span id="hdr-equity" class="font-mono text-mono-md font-bold text-light-on-surface tabular-nums">$148,920.50</span>
+            </div>
+            <div class="w-px h-7 bg-light-outline-variant"></div>
+            <div>
+              <span class="block text-label-sm text-light-on-surface-variant">Available Cash</span>
+              <span id="hdr-cash" class="font-mono text-mono-md font-bold text-light-on-surface tabular-nums">$42,180.00</span>
+            </div>
+          </div>
+
+          <button id="btn-open-wallet" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-3.5 py-2 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance_wallet</span>
+            <span data-design-text-token="label-lg">Deposit / Withdraw</span>
+          </button>
+
+          <button id="btn-open-gateways" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-3.5 py-2 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">vpn_key</span>
+            <span data-design-text-token="label-lg">Payment Gateways &amp; API</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Live Multi-Asset Ticker Tape -->
+    <div aria-label="Live market ticker" class="bg-light-surface-container-low border-b border-light-outline-variant px-gutter-lg py-1.5 overflow-x-auto">
+      <div id="ticker-tape" class="max-w-[1600px] mx-auto flex items-center gap-gutter-lg whitespace-nowrap font-mono text-mono-sm tabular-nums">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- Main 2-Row Bento Trading Terminal -->
+    <main id="view-terminal" class="flex-1 max-w-[1600px] w-full mx-auto p-gutter-lg pb-20 lg:pb-gutter-lg grid grid-cols-1 gap-gutter-md">
+
+      <!-- ROW 1: Full-Width Live Interactive Chart & Instrument Telemetry -->
+      <section aria-label="Live market chart" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+
+        <!-- Active Instrument Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+          <div class="flex flex-wrap items-center gap-gutter-lg">
+            <div class="flex items-center gap-gutter-sm">
+              <div id="active-icon-box" class="w-9 h-9 rounded-sm bg-light-primary-tint text-light-on-primary-tint flex items-center justify-center font-headline text-title-md font-bold">
+                BTC
+              </div>
+              <div>
+                <div class="flex items-center gap-gutter-sm">
+                  <h1 id="active-symbol" class="font-headline text-headline-lg text-light-on-surface">BTC/USD</h1>
+                  <span id="active-class-badge" class="px-2 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">Crypto</span>
+                </div>
+                <p id="active-name" class="text-body-sm text-light-on-surface-variant">Bitcoin Spot · Global Index</p>
+              </div>
+            </div>
+
+            <div class="flex items-baseline gap-gutter-sm">
+              <span id="active-price" class="font-mono text-display-lg-mobile text-light-on-surface font-bold tabular-nums">$94,218.40</span>
+              <span id="active-change" class="font-mono text-mono-md px-2 py-0.5 rounded-sm bg-gain-container text-on-gain-container tabular-nums">+3.18%</span>
+            </div>
+
+            <div class="hidden md:flex items-center gap-gutter-lg text-body-sm">
+              <div>
+                <span class="block text-label-sm text-light-on-surface-variant">24h High</span>
+                <span id="active-high" class="font-mono text-mono-md text-light-on-surface tabular-nums">$95,120.00</span>
+              </div>
+              <div>
+                <span class="block text-label-sm text-light-on-surface-variant">24h Low</span>
+                <span id="active-low" class="font-mono text-mono-md text-light-on-surface tabular-nums">$91,045.10</span>
+              </div>
+              <div>
+                <span class="block text-label-sm text-light-on-surface-variant">24h Volume</span>
+                <span id="active-vol" class="font-mono text-mono-md text-light-on-surface tabular-nums">$2.84B</span>
+              </div>
+              <div>
+                <span class="block text-label-sm text-light-on-surface-variant">Spread</span>
+                <span id="active-spread" class="font-mono text-mono-md text-light-on-surface tabular-nums">0.02%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chart Controls: Timeframe, Chart Style, Indicators -->
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <!-- Timeframes -->
+            <div class="inline-flex items-center p-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant" role="group" aria-label="Chart timeframe">
+              <button type="button" data-tf="1m" class="tf-btn px-2.5 py-1 rounded-sm font-mono text-mono-sm text-light-on-surface-variant hover:text-light-on-surface">1m</button>
+              <button type="button" data-tf="5m" class="tf-btn px-2.5 py-1 rounded-sm font-mono text-mono-sm text-light-on-surface-variant hover:text-light-on-surface">5m</button>
+              <button type="button" data-tf="15m" class="tf-btn px-2.5 py-1 rounded-sm font-mono text-mono-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-bold">15m</button>
+              <button type="button" data-tf="1H" class="tf-btn px-2.5 py-1 rounded-sm font-mono text-mono-sm text-light-on-surface-variant hover:text-light-on-surface">1H</button>
+              <button type="button" data-tf="4H" class="tf-btn px-2.5 py-1 rounded-sm font-mono text-mono-sm text-light-on-surface-variant hover:text-light-on-surface">4H</button>
+              <button type="button" data-tf="1D" class="tf-btn px-2.5 py-1 rounded-sm font-mono text-mono-sm text-light-on-surface-variant hover:text-light-on-surface">1D</button>
+            </div>
+
+            <!-- Chart Type -->
+            <div class="inline-flex items-center p-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant" role="group" aria-label="Chart type">
+              <button type="button" id="btn-chart-candles" class="px-2.5 py-1 rounded-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-sm">Candles</button>
+              <button type="button" id="btn-chart-area" class="px-2.5 py-1 rounded-sm text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface">Area</button>
+            </div>
+
+            <!-- Indicators -->
+            <div class="inline-flex items-center gap-1" role="group" aria-label="Technical indicators">
+              <button type="button" data-ind="sma" class="ind-btn px-2.5 py-1 rounded-sm border border-light-primary bg-light-primary-tint text-light-on-primary-tint font-mono text-mono-sm">SMA 20</button>
+              <button type="button" data-ind="ema" class="ind-btn px-2.5 py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant font-mono text-mono-sm">EMA 50</button>
+              <button type="button" data-ind="bb" class="ind-btn px-2.5 py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant font-mono text-mono-sm">BB 20</button>
+              <button type="button" data-ind="vol" class="ind-btn px-2.5 py-1 rounded-sm border border-light-primary bg-light-primary-tint text-light-on-primary-tint font-mono text-mono-sm">VOL</button>
+              <button type="button" data-ind="rsi" class="ind-btn px-2.5 py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant font-mono text-mono-sm">RSI 14</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- OHLCV Crosshair Readout Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm text-mono-sm font-mono text-light-on-surface-variant">
+          <div id="ohlc-readout" class="flex flex-wrap items-center gap-gutter-md tabular-nums">
+            <span>O: <strong class="text-light-on-surface" id="ohlc-o">94,012.50</strong></span>
+            <span>H: <strong class="text-light-on-surface" id="ohlc-h">94,390.00</strong></span>
+            <span>L: <strong class="text-light-on-surface" id="ohlc-l">93,880.20</strong></span>
+            <span>C: <strong class="text-gain" id="ohlc-c">94,218.40</strong></span>
+            <span>SMA(20): <strong class="text-light-primary" id="ohlc-sma">93,640.15</strong></span>
+            <span id="ohlc-rsi-wrap" class="hidden">RSI(14): <strong class="text-light-secondary" id="ohlc-rsi">58.4</strong></span>
+          </div>
+          <span class="text-body-sm text-light-on-surface-variant" id="chart-hint">Hover for crosshair · Click chart in H-Line mode to mark price level</span>
+        </div>
+
+        <!-- Interactive HTML5 Canvas Chart Container + Drawing Tools Rail -->
+        <div class="flex items-stretch gap-gutter-xs">
+          <div class="flex flex-col items-center gap-1 p-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant" aria-label="Chart drawing tools">
+            <button type="button" data-tool="crosshair" title="Crosshair" aria-label="Crosshair tool" class="draw-tool-btn w-8 h-8 rounded-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">my_location</span>
+            </button>
+            <button type="button" data-tool="hline" title="Horizontal Support/Resistance Line" aria-label="Horizontal price line tool" class="draw-tool-btn w-8 h-8 rounded-sm text-light-on-surface-variant hover:text-light-on-surface flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">horizontal_rule</span>
+            </button>
+            <button type="button" id="btn-clear-drawings" title="Clear Price Lines" aria-label="Clear chart drawings" class="w-8 h-8 rounded-sm text-light-on-surface-variant hover:text-loss flex items-center justify-center mt-auto">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete_sweep</span>
+            </button>
+          </div>
+          <div class="relative flex-1 min-h-[340px] bg-light-surface-container-low/50 border border-light-outline-variant rounded-sm overflow-hidden">
+            <canvas id="trading-chart" class="w-full h-[340px] block cursor-crosshair"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- ROW 2: 3-Column Bento Grid (Watchlist | Order Book & Positions | Order Ticket & Wallet) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+
+        <!-- LEFT COLUMN (4 cols): Multi-Asset Watchlist -->
+        <section aria-label="Multi-asset watchlist" class="lg:col-span-4 bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-light-on-surface">Live Markets</h2>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant">10 Instruments</span>
+          </div>
+
+          <!-- Search Input -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="search" class="flex flex-col gap-gutter-xs">
+            <span class="sr-only">Search Markets</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+              <input id="market-search" type="search" placeholder="Search BTC, AAPL, XAU/USD, EUR/USD..." class="w-full pl-9 pr-3 py-1.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+          </label>
+
+          <!-- Mobile/Inline Category Pills -->
+          <div class="flex flex-wrap items-center gap-1" id="watchlist-category-tabs">
+            <button type="button" data-cat="All" class="wl-cat px-2.5 py-1 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">All</button>
+            <button type="button" data-cat="Crypto" class="wl-cat px-2.5 py-1 rounded-sm bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface">Crypto</button>
+            <button type="button" data-cat="Stocks" class="wl-cat px-2.5 py-1 rounded-sm bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface">Stocks</button>
+            <button type="button" data-cat="Metals" class="wl-cat px-2.5 py-1 rounded-sm bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface">Metals</button>
+            <button type="button" data-cat="Forex" class="wl-cat px-2.5 py-1 rounded-sm bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface">Forex</button>
+          </div>
+
+          <!-- Watchlist Rows -->
+          <div id="watchlist-rows" class="flex flex-col divide-y divide-light-outline-variant overflow-y-auto max-h-[340px]">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- CENTER COLUMN (4 cols): Order Book / Open Positions / Recent Trades / Funding Log -->
+        <section aria-label="Order book and positions" class="lg:col-span-4 bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+          <div role="tablist" aria-label="Terminal ledger views" class="inline-flex flex-wrap items-center gap-1 p-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant self-start">
+            <button type="button" role="tab" aria-selected="true" data-center-tab="positions" class="center-tab px-2.5 py-1 rounded-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-sm">Positions</button>
+            <button type="button" role="tab" aria-selected="false" data-center-tab="orderbook" class="center-tab px-2.5 py-1 rounded-sm text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface">Order Book</button>
+            <button type="button" role="tab" aria-selected="false" data-center-tab="trades" class="center-tab px-2.5 py-1 rounded-sm text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface">Trades</button>
+            <button type="button" role="tab" aria-selected="false" data-center-tab="ledger" class="center-tab px-2.5 py-1 rounded-sm text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface">Funding Log</button>
+          </div>
+
+          <!-- Tab 1: Open Positions -->
+          <div id="panel-positions" class="flex-1 overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="border-b border-light-outline-variant text-light-on-surface-variant">
+                <tr>
+                  <th class="py-1.5 font-label text-label-sm">Asset</th>
+                  <th class="py-1.5 font-label text-label-sm">Side</th>
+                  <th class="py-1.5 font-label text-label-sm text-right">Size</th>
+                  <th class="py-1.5 font-label text-label-sm text-right">Live P&amp;L</th>
+                  <th class="py-1.5 font-label text-label-sm text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="positions-tbody" class="divide-y divide-light-outline-variant text-body-sm">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Tab 2: Live Order Book -->
+          <div id="panel-orderbook" class="hidden flex-1 flex flex-col gap-gutter-sm">
+            <div class="grid grid-cols-3 text-label-sm text-light-on-surface-variant pb-1 border-b border-light-outline-variant">
+              <span>Price</span>
+              <span class="text-right">Size</span>
+              <span class="text-right">Total</span>
+            </div>
+            <div id="ob-asks" class="flex flex-col gap-1 font-mono text-mono-sm tabular-nums"></div>
+            <div class="py-1.5 px-2 rounded-sm bg-light-surface-container-low flex items-center justify-between font-mono text-mono-md">
+              <span class="text-label-sm text-light-on-surface-variant">Mid · Spread <span id="ob-spread-val">0.02%</span></span>
+              <span id="ob-mid" class="font-bold text-light-on-surface tabular-nums">$94,218.40</span>
+            </div>
+            <div id="ob-bids" class="flex flex-col gap-1 font-mono text-mono-sm tabular-nums"></div>
+          </div>
+
+          <!-- Tab 3: Live Recent Trades (Time & Sales) -->
+          <div id="panel-trades" class="hidden flex-1 overflow-y-auto max-h-[340px]">
+            <table class="w-full text-left border-collapse">
+              <thead class="border-b border-light-outline-variant text-light-on-surface-variant">
+                <tr>
+                  <th class="py-1.5 font-label text-label-sm">Time</th>
+                  <th class="py-1.5 font-label text-label-sm">Price</th>
+                  <th class="py-1.5 font-label text-label-sm text-right">Size</th>
+                </tr>
+              </thead>
+              <tbody id="recent-trades-tbody" class="divide-y divide-light-outline-variant font-mono text-mono-sm tabular-nums">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Tab 4: Funding & API Log -->
+          <div id="panel-ledger" class="hidden flex-1 overflow-y-auto max-h-[340px]">
+            <div id="ledger-list" class="flex flex-col divide-y divide-light-outline-variant">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT COLUMN (4 cols): Order Ticket + Quick Wallet & Gateway Access -->
+        <section aria-label="Order execution ticket" class="lg:col-span-4 bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-md text-light-on-surface">Trade <span id="ticket-symbol" class="text-light-primary">BTC/USD</span></h2>
+              <div class="inline-flex items-center p-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant">
+                <button type="button" data-otype="Market" class="otype-btn px-2.5 py-0.5 rounded-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-sm">Market</button>
+                <button type="button" data-otype="Limit" class="otype-btn px-2.5 py-0.5 rounded-sm text-light-on-surface-variant font-label text-label-sm">Limit</button>
+              </div>
+            </div>
+
+            <!-- Live Bid / Ask Two-Way Quote Strip -->
+            <div class="grid grid-cols-2 gap-gutter-xs">
+              <div class="px-2.5 py-1.5 rounded-sm bg-loss-container/40 border border-light-outline-variant flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-on-surface-variant">BID</span>
+                <span id="quote-bid" class="font-mono text-mono-sm font-bold text-loss tabular-nums">$94,209.00</span>
+              </div>
+              <div class="px-2.5 py-1.5 rounded-sm bg-gain-container/40 border border-light-outline-variant flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-on-surface-variant">ASK</span>
+                <span id="quote-ask" class="font-mono text-mono-sm font-bold text-gain tabular-nums">$94,227.80</span>
+              </div>
+            </div>
+
+            <!-- Buy / Sell Toggle -->
+            <div class="grid grid-cols-2 gap-gutter-xs p-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant">
+              <button type="button" id="side-buy" class="py-1.5 rounded-sm bg-gain text-on-gain font-label text-label-lg transition-colors duration-state-change">Buy / Long</button>
+              <button type="button" id="side-sell" class="py-1.5 rounded-sm text-light-on-surface-variant font-label text-label-lg hover:text-light-on-surface transition-colors duration-state-change">Sell / Short</button>
+            </div>
+
+            <!-- Limit Price (hidden in Market mode) -->
+            <label id="limit-price-wrap" class="hidden flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface">Limit Price (USD)</span>
+              <input id="input-limit-price" type="number" step="0.01" class="w-full px-3 py-1.5 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+
+            <!-- Order Amount (USD) -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Amount (USD)</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Avail: <span id="ticket-avail">$42,180.00</span></span>
+              </div>
+              <input id="input-order-usd" type="number" value="2500" min="10" step="10" class="w-full px-3 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+
+            <!-- Quick Presets & Leverage -->
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <div class="grid grid-cols-4 gap-1 flex-1">
+                <button type="button" data-pct="0.25" class="pct-btn py-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface hover:bg-light-surface-container">25%</button>
+                <button type="button" data-pct="0.50" class="pct-btn py-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface hover:bg-light-surface-container">50%</button>
+                <button type="button" data-pct="0.75" class="pct-btn py-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface hover:bg-light-surface-container">75%</button>
+                <button type="button" data-pct="1.00" class="pct-btn py-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface hover:bg-light-surface-container">100%</button>
+              </div>
+              <select id="select-leverage" aria-label="Leverage" class="px-2 py-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface">
+                <option value="1">1x</option>
+                <option value="2">2x</option>
+                <option value="5">5x</option>
+                <option value="10">10x</option>
+              </select>
+            </div>
+
+            <!-- Take Profit / Stop Loss -->
+            <div class="grid grid-cols-2 gap-gutter-xs">
+              <label class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-light-on-surface-variant">Take Profit</span>
+                <input id="input-tp" type="number" placeholder="Optional" class="w-full px-2.5 py-1 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm text-light-on-surface">
+              </label>
+              <label class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-light-on-surface-variant">Stop Loss</span>
+                <input id="input-sl" type="number" placeholder="Optional" class="w-full px-2.5 py-1 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm text-light-on-surface">
+              </label>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1 text-body-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-light-on-surface-variant">Est. Exposure</span>
+                <span id="ticket-est-qty" class="font-mono text-mono-sm text-light-on-surface tabular-nums">0.0265 BTC</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-light-on-surface-variant">Execution Fee (0.05%)</span>
+                <span id="ticket-fee" class="font-mono text-mono-sm text-light-on-surface tabular-nums">$1.25</span>
+              </div>
+            </div>
+
+            <button id="btn-place-order" data-component-id="button-gain" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-4 py-2.5 rounded-sm bg-gain text-on-gain font-label text-label-lg transition-opacity duration-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gain">
+              <span data-design-text-token="label-lg" id="btn-place-order-label">Place Buy Order</span>
+            </button>
+          </div>
+
+          <!-- Quick Wallet & Payment Gateway Status Strip -->
+          <div class="pt-gutter-md border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="w-2 h-2 rounded-full bg-gain inline-block"></span>
+              <span class="text-body-sm text-light-on-surface-variant">5 Gateways Active</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" id="quick-deposit" class="px-2.5 py-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-primary hover:bg-light-primary-tint whitespace-nowrap">Deposit</button>
+              <button type="button" id="quick-withdraw" class="px-2.5 py-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container whitespace-nowrap">Withdraw</button>
+              <button type="button" id="quick-api" class="px-2.5 py-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container whitespace-nowrap">API Keys</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- In-Page View 2: Portfolio Analytics -->
+    <section id="view-portfolio" aria-label="Portfolio analytics" class="hidden flex-1 max-w-[1600px] w-full mx-auto p-gutter-lg pb-20 lg:pb-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div>
+          <h2 class="font-headline text-headline-lg text-light-on-surface">Portfolio Analytics</h2>
+          <p class="text-body-sm text-light-on-surface-variant">Real-time equity curve, asset-class exposure, and settlement summary</p>
+        </div>
+        <button type="button" id="btn-back-terminal" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-light-primary hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span>Back to Terminal</span>
+        </button>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Net Account Equity</span>
+          <span id="pa-equity" class="font-mono text-headline-lg font-bold text-light-on-surface tabular-nums">$151,297.28</span>
+          <span class="font-mono text-mono-sm text-gain">+14.82% (30d)</span>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Available Cash</span>
+          <span id="pa-cash" class="font-mono text-headline-lg font-bold text-light-on-surface tabular-nums">$42,180.00</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant">Ready to Trade / Withdraw</span>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Realized P&amp;L (30d)</span>
+          <span class="font-mono text-headline-lg font-bold text-gain tabular-nums">+$17,142.10</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant">Win Rate: 68.4%</span>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Margin Utilization</span>
+          <span class="font-mono text-headline-lg font-bold text-light-on-surface tabular-nums">28.4%</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant">Healthy Margin</span>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Sharpe Ratio (Annual)</span>
+          <span class="font-mono text-headline-lg font-bold text-light-primary tabular-nums">2.14</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant">Max DD: -4.18%</span>
+        </div>
+      </div>
+
+      <!-- Equity Curve + Asset Class Allocation -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md">
+        <div class="lg:col-span-8 bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+            <h3 class="font-headline text-headline-md text-light-on-surface">Equity Curve &amp; Cumulative Return</h3>
+            <div class="inline-flex items-center p-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant" role="group" aria-label="Equity timeframe">
+              <button type="button" data-eq-tf="7D" class="eq-tf-btn px-2.5 py-1 rounded-sm font-mono text-mono-sm text-light-on-surface-variant hover:text-light-on-surface">7D</button>
+              <button type="button" data-eq-tf="30D" class="eq-tf-btn px-2.5 py-1 rounded-sm font-mono text-mono-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-bold">30D</button>
+              <button type="button" data-eq-tf="90D" class="eq-tf-btn px-2.5 py-1 rounded-sm font-mono text-mono-sm text-light-on-surface-variant hover:text-light-on-surface">90D</button>
+              <button type="button" data-eq-tf="1Y" class="eq-tf-btn px-2.5 py-1 rounded-sm font-mono text-mono-sm text-light-on-surface-variant hover:text-light-on-surface">1Y</button>
+            </div>
+          </div>
+          <div class="relative w-full min-h-[280px] bg-light-surface-container-low/50 border border-light-outline-variant rounded-sm overflow-hidden">
+            <canvas id="equity-chart" class="w-full h-[280px] block"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between pb-gutter-sm border-b border-light-outline-variant">
+            <h3 class="font-headline text-headline-md text-light-on-surface">Exposure by Asset Class</h3>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant">100% Allocated</span>
+          </div>
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between text-body-sm">
+                <span class="font-label text-label-md text-light-on-surface">Crypto (BTC, ETH, SOL)</span>
+                <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">42% · $63,544.85</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-low overflow-hidden">
+                <div class="h-full bg-light-primary rounded-full" style="width: 42%"></div>
+              </div>
+              <span class="font-mono text-mono-sm text-gain">+$9,412.40 (30d)</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between text-body-sm">
+                <span class="font-label text-label-md text-light-on-surface">US Equities (NVDA, AAPL, TSLA)</span>
+                <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">28% · $42,363.24</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-low overflow-hidden">
+                <div class="h-full bg-gain rounded-full" style="width: 28%"></div>
+              </div>
+              <span class="font-mono text-mono-sm text-gain">+$4,890.15 (30d)</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between text-body-sm">
+                <span class="font-label text-label-md text-light-on-surface">Precious Metals (XAU, XAG)</span>
+                <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">19% · $28,746.48</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-low overflow-hidden">
+                <div class="h-full bg-light-secondary rounded-full" style="width: 19%"></div>
+              </div>
+              <span class="font-mono text-mono-sm text-gain">+$2,104.00 (30d)</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between text-body-sm">
+                <span class="font-label text-label-md text-light-on-surface">Forex Majors (EUR/USD, GBP/USD)</span>
+                <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">11% · $16,642.71</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-low overflow-hidden">
+                <div class="h-full bg-light-on-surface-variant rounded-full" style="width: 11%"></div>
+              </div>
+              <span class="font-mono text-mono-sm text-gain">+$735.55 (30d)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav aria-label="Mobile quick navigation" class="lg:hidden sticky bottom-0 inset-x-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant grid grid-cols-4">
+      <button type="button" id="mob-nav-terminal" class="py-2 flex flex-col items-center gap-0.5 text-light-primary font-label text-label-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">candlestick_chart</span>
+        <span>Terminal</span>
+      </button>
+      <button type="button" id="mob-nav-portfolio" class="py-2 flex flex-col items-center gap-0.5 text-light-on-surface-variant font-label text-label-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">pie_chart</span>
+        <span>Portfolio</span>
+      </button>
+      <button type="button" id="mob-nav-wallet" class="py-2 flex flex-col items-center gap-0.5 text-light-on-surface-variant font-label text-label-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+        <span>Deposit</span>
+      </button>
+      <button type="button" id="mob-nav-api" class="py-2 flex flex-col items-center gap-0.5 text-light-on-surface-variant font-label text-label-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">vpn_key</span>
+        <span>Gateways</span>
+      </button>
+    </nav>
+
+    <!-- MODAL 1: Deposit & Withdrawal Wallet -->
+    <dialog id="wallet-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="wallet-modal-title" class="w-full max-w-xl rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-0 shadow-xl backdrop:bg-light-on-surface/40">
+      <header class="flex items-start justify-between gap-gutter-md px-6 py-4 border-b border-light-outline-variant">
+        <div>
+          <h2 id="wallet-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Wallet · Deposit &amp; Withdraw</h2>
+          <p class="text-body-sm text-light-on-surface-variant">Move funds instantly via connected payment gateways or bank rails.</p>
+        </div>
+        <button type="button" id="close-wallet-modal" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div class="p-6 flex flex-col gap-gutter-md">
+        <!-- Deposit / Withdraw Tabs -->
+        <div class="grid grid-cols-2 gap-gutter-xs p-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant">
+          <button type="button" id="wtab-deposit" class="py-1.5 rounded-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg">Deposit Funds</button>
+          <button type="button" id="wtab-withdraw" class="py-1.5 rounded-sm text-light-on-surface-variant font-label text-label-lg">Withdraw Funds</button>
+        </div>
+
+        <!-- Payment Gateway Selector -->
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-light-on-surface">Payment Gateway / Rail</span>
+          <select id="wallet-gateway" class="w-full px-3 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <option value="M-Pesa STK Push">M-Pesa STK Push (Mobile Money · Instant)</option>
+            <option value="Crypto On-Chain">Crypto On-Chain (USDT / USDC / BTC / ETH · 0% fee)</option>
+            <option value="Stripe">Stripe (Card / Instant ACH · 0.5% fee)</option>
+            <option value="PayPal Express">PayPal Express (Instant · 1.2% fee)</option>
+            <option value="Coinbase Commerce">Coinbase Commerce (Hosted Crypto · Network fee)</option>
+            <option value="Razorpay / SEPA Wire">Razorpay / SEPA Wire (Bank · $0 fee)</option>
+          </select>
+        </label>
+
+        <!-- M-Pesa Rail Details -->
+        <div id="rail-mpesa" class="p-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-md text-light-on-surface">M-Pesa Express (STK Push)</span>
+            <span class="px-2 py-0.5 rounded-full bg-gain-container text-on-gain-container font-mono text-mono-sm">Paybill 409281</span>
+          </div>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Safaricom M-Pesa Number</span>
+            <input id="mpesa-phone" type="tel" value="+254 712 345 678" placeholder="+254 7XX XXX XXX" class="w-full px-3 py-1.5 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+          <div class="flex items-center justify-between text-body-sm text-light-on-surface-variant">
+            <span>FX Rate: 1 USD = 129.50 KES</span>
+            <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">Est. Charge: <strong id="mpesa-kes-est">KES 647,500</strong></span>
+          </div>
+        </div>
+
+        <!-- Crypto On-Chain Rail Details -->
+        <div id="rail-crypto" class="hidden p-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-md text-light-on-surface">Crypto Deposit Network</span>
+            <span class="font-mono text-mono-sm text-gain" id="crypto-est-amt">≈ 5,000.00 USDT</span>
+          </div>
+          <select id="crypto-network" aria-label="Crypto network" class="w-full px-3 py-1.5 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm text-light-on-surface">
+            <option value="USDT-TRC20">USDT · TRON (TRC-20) · ~1 min</option>
+            <option value="USDC-BASE">USDC · Base Network · ~15 sec</option>
+            <option value="BTC-MAIN">BTC · Bitcoin Mainnet · ~10 min</option>
+            <option value="ETH-ERC20">ETH · Ethereum (ERC-20) · ~2 min</option>
+          </select>
+          <div id="crypto-deposit-box" class="flex items-center justify-between gap-2 px-3 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant">
+            <div class="min-w-0">
+              <div class="font-label text-label-sm text-light-on-surface-variant">Deposit Address</div>
+              <div id="crypto-address" class="font-mono text-mono-sm text-light-on-surface truncate">TX9k8mPqR4vL2nWz7cY1aB6eH3dJ9uK5fM</div>
+            </div>
+            <button type="button" id="btn-copy-crypto" class="px-2.5 py-1 rounded-sm bg-light-primary-tint text-light-on-primary-tint font-label text-label-sm shrink-0 hover:opacity-90">Copy</button>
+          </div>
+        </div>
+
+        <!-- Amount Input -->
+        <label class="flex flex-col gap-1">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface">Amount (USD)</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Cash Balance: <span id="modal-cash-bal">$42,180.00</span></span>
+          </div>
+          <input id="wallet-amount" type="number" value="5000" min="10" step="10" class="w-full px-3 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+
+        <!-- Destination / Account Note -->
+        <label id="wallet-dest-wrap" class="flex flex-col gap-1">
+          <span id="wallet-dest-label" class="font-label text-label-md text-light-on-surface">Funding Source / Reference</span>
+          <input id="wallet-dest" type="text" value="M-Pesa +254 712 345 678" class="w-full px-3 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+      </div>
+
+      <footer class="flex items-center justify-end gap-gutter-sm px-6 py-4 bg-light-surface-container-low border-t border-light-outline-variant">
+        <button type="button" id="cancel-wallet-modal" class="px-4 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container">
+          <span data-design-text-token="label-lg">Cancel</span>
+        </button>
+        <button type="button" id="confirm-wallet-action" class="px-4 py-2 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+          <span data-design-text-token="label-lg" id="confirm-wallet-label">Send M-Pesa STK Push</span>
+        </button>
+      </footer>
+    </dialog>
+
+    <!-- MODAL 2: Payment Gateways & API Keys Vault -->
+    <dialog id="gateways-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="gateways-modal-title" class="w-full max-w-2xl rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-0 shadow-xl backdrop:bg-light-on-surface/40">
+      <header class="flex items-start justify-between gap-gutter-md px-6 py-4 border-b border-light-outline-variant">
+        <div>
+          <h2 id="gateways-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Payment Gateways &amp; API Keys</h2>
+          <p class="text-body-sm text-light-on-surface-variant">Configure live or sandbox credentials for instant deposits and automated withdrawals.</p>
+        </div>
+        <button type="button" id="close-gateways-modal" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div class="p-6 flex flex-col gap-gutter-md max-h-[716px] overflow-y-auto" id="gateways-list" data-stitch-vh="max-h-[716px]===max-h-[70vh]">
+        <!-- Populated by JS -->
+      </div>
+
+      <footer class="flex items-center justify-between gap-gutter-sm px-6 py-4 bg-light-surface-container-low border-t border-light-outline-variant">
+        <span class="text-body-sm text-light-on-surface-variant">Keys are masked in UI · Test Connection verifies webhook &amp; latency</span>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" id="cancel-gateways-modal" class="px-4 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg">
+            <span data-design-text-token="label-lg">Close</span>
+          </button>
+          <button type="button" id="save-gateways-modal" class="px-4 py-2 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+            <span data-design-text-token="label-lg">Save API Keys</span>
+          </button>
+        </div>
+      </footer>
+    </dialog>
+
+    <!-- MODAL 3: M-Pesa Deposit STK Push -->
+    <dialog id="mpesa-stk-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="stk-modal-title" class="w-full max-w-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-0 shadow-xl backdrop:bg-light-on-surface/40">
+      <header class="flex items-start justify-between gap-gutter-md px-6 py-4 border-b border-light-outline-variant">
+        <div>
+          <div class="flex items-center gap-gutter-sm">
+            <h2 id="stk-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">M-Pesa Deposit STK Push</h2>
+            <span class="px-2 py-0.5 rounded-full bg-gain-container text-on-gain-container font-mono text-mono-sm">Paybill 409281</span>
+          </div>
+          <p class="text-body-sm text-light-on-surface-variant">Safaricom Daraja Express · Authorize the prompt on your handset with your M-Pesa PIN.</p>
+        </div>
+        <button type="button" id="close-stk-modal" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div class="p-6 flex flex-col gap-gutter-md">
+        <!-- 3-Step STK Push Status -->
+        <div class="grid grid-cols-3 gap-gutter-xs">
+          <div id="stk-step-1" class="px-2.5 py-2 rounded-sm bg-gain-container text-on-gain-container border border-light-outline-variant font-label text-label-sm flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span>
+            <span>1. Request Sent</span>
+          </div>
+          <div id="stk-step-2" class="px-2.5 py-2 rounded-sm bg-light-primary-tint text-light-on-primary-tint border border-light-primary font-label text-label-sm flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">smartphone</span>
+            <span>2. Enter PIN</span>
+          </div>
+          <div id="stk-step-3" class="px-2.5 py-2 rounded-sm bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">verified</span>
+            <span>3. Credited</span>
+          </div>
+        </div>
+
+        <!-- Live Phone Prompt Banner -->
+        <div id="stk-status-banner" class="p-gutter-md rounded-sm bg-light-primary-tint/50 border border-light-primary/30 flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span class="material-symbols-outlined text-[22px] text-light-primary shrink-0" aria-hidden="true">phonelink_ring</span>
+            <div class="min-w-0">
+              <div id="stk-status-title" class="font-label text-label-md text-light-on-surface truncate">Waiting for M-Pesa PIN on +254 712 345 678</div>
+              <div class="font-mono text-mono-sm text-light-on-surface-variant truncate">CheckoutRequestID: <span id="stk-checkout-id">ws_CO_08122026073308</span></div>
+            </div>
+          </div>
+          <span id="stk-countdown" class="px-2.5 py-1 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm text-light-primary tabular-nums shrink-0">60s</span>
+        </div>
+
+        <!-- Transaction Summary -->
+        <div class="p-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between text-body-sm">
+            <span class="text-light-on-surface-variant">Safaricom Number</span>
+            <span id="stk-phone-val" class="font-mono text-mono-sm text-light-on-surface">+254 712 345 678</span>
+          </div>
+          <div class="flex items-center justify-between text-body-sm">
+            <span class="text-light-on-surface-variant">Account Reference</span>
+            <span class="font-mono text-mono-sm text-light-on-surface">KESTREL-TRD</span>
+          </div>
+          <div class="flex items-center justify-between text-body-sm">
+            <span class="text-light-on-surface-variant">Deposit Credit (USD)</span>
+            <span id="stk-usd-val" class="font-mono text-mono-sm text-light-on-surface tabular-nums">$5,000.00</span>
+          </div>
+          <div class="flex items-center justify-between text-body-sm">
+            <span class="text-light-on-surface-variant">M-Pesa Charge (1 USD = 129.50 KES)</span>
+            <span id="stk-kes-val" class="font-mono text-mono-md font-bold text-light-on-surface tabular-nums">KES 647,500</span>
+          </div>
+          <div id="stk-receipt-row" class="hidden flex items-center justify-between text-body-sm pt-1 border-t border-light-outline-variant">
+            <span class="text-gain font-label text-label-sm">M-Pesa Receipt</span>
+            <div class="flex items-center gap-gutter-xs">
+              <span id="stk-receipt-val" class="font-mono text-mono-sm font-bold text-gain">UIL8K92M4P</span>
+              <button type="button" id="btn-copy-stk-receipt" class="px-2 py-0.5 rounded-sm bg-gain-container text-on-gain-container font-label text-label-sm hover:opacity-90">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daraja Proxy Endpoint -->
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Daraja STK Push Backend Endpoint (for live server integration)</span>
+          <input id="stk-backend-url" type="text" value="/api/mpesa/stkpush" class="w-full px-3 py-1.5 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+      </div>
+
+      <footer class="flex items-center justify-between gap-gutter-sm px-6 py-4 bg-light-surface-container-low border-t border-light-outline-variant">
+        <button type="button" id="btn-stk-resend" class="px-3 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container">
+          <span>Resend Prompt</span>
+        </button>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" id="btn-stk-cancel" class="px-4 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container">
+            <span data-design-text-token="label-lg">Cancel</span>
+          </button>
+          <button type="button" id="btn-stk-confirm" class="px-4 py-2 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+            <span data-design-text-token="label-lg">Simulate Phone PIN</span>
+          </button>
+        </div>
+      </footer>
+    </dialog>
+
+    <!-- MODAL 4: M-Pesa B2C Withdrawal Request -->
+    <dialog id="mpesa-b2c-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="b2c-modal-title" class="w-full max-w-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-0 shadow-xl backdrop:bg-light-on-surface/40">
+      <header class="flex items-start justify-between gap-gutter-md px-6 py-4 border-b border-light-outline-variant">
+        <div>
+          <div class="flex items-center gap-gutter-sm">
+            <h2 id="b2c-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">M-Pesa Withdrawal (B2C)</h2>
+            <span class="px-2 py-0.5 rounded-full bg-gain-container text-on-gain-container font-mono text-mono-sm">Paybill 409281</span>
+          </div>
+          <p class="text-body-sm text-light-on-surface-variant">Safaricom Daraja B2C · Disburse USD cash directly to your M-Pesa wallet in KES.</p>
+        </div>
+        <button type="button" id="close-b2c-modal" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div class="p-6 flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-3 gap-gutter-xs">
+          <div id="b2c-step-1" class="px-2.5 py-2 rounded-sm bg-gain-container text-on-gain-container border border-light-outline-variant font-label text-label-sm flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">verified_user</span>
+            <span>1. Verified</span>
+          </div>
+          <div id="b2c-step-2" class="px-2.5 py-2 rounded-sm bg-light-primary-tint text-light-on-primary-tint border border-light-primary font-label text-label-sm flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">sync_alt</span>
+            <span>2. B2C Queue</span>
+          </div>
+          <div id="b2c-step-3" class="px-2.5 py-2 rounded-sm bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">payments</span>
+            <span>3. Disbursed</span>
+          </div>
+        </div>
+
+        <div class="p-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between text-body-sm">
+            <span class="text-light-on-surface-variant">Recipient Safaricom Number</span>
+            <span id="b2c-phone-val" class="font-mono text-mono-sm text-light-on-surface">+254 712 345 678</span>
+          </div>
+          <div class="flex items-center justify-between text-body-sm">
+            <span class="text-light-on-surface-variant">Withdrawal Amount (USD)</span>
+            <span id="b2c-usd-val" class="font-mono text-mono-sm text-light-on-surface tabular-nums">$1,000.00</span>
+          </div>
+          <div class="flex items-center justify-between text-body-sm">
+            <span class="text-light-on-surface-variant">Safaricom B2C Tariff</span>
+            <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">- KES 55</span>
+          </div>
+          <div class="flex items-center justify-between text-body-sm pt-1 border-t border-light-outline-variant">
+            <span class="font-label text-label-md text-light-on-surface">Net M-Pesa Payout</span>
+            <span id="b2c-kes-val" class="font-mono text-mono-md font-bold text-gain tabular-nums">KES 129,445</span>
+          </div>
+          <div id="b2c-receipt-row" class="hidden flex items-center justify-between text-body-sm pt-1 border-t border-light-outline-variant">
+            <span class="text-gain font-label text-label-sm">M-Pesa B2C Receipt</span>
+            <span id="b2c-receipt-val" class="font-mono text-mono-sm font-bold text-gain">UIL7P41N8K</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface-variant">2FA Authenticator Code</span>
+            <input id="b2c-modal-otp" type="text" maxlength="6" value="482910" class="w-full px-3 py-1.5 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Daraja B2C Backend Endpoint</span>
+            <input id="b2c-backend-url" type="text" value="/api/mpesa/b2c/withdraw" class="w-full px-3 py-1.5 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+        </div>
+      </div>
+
+      <footer class="flex items-center justify-end gap-gutter-sm px-6 py-4 bg-light-surface-container-low border-t border-light-outline-variant">
+        <button type="button" id="btn-b2c-cancel" class="px-4 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container">
+          <span data-design-text-token="label-lg">Cancel</span>
+        </button>
+        <button type="button" id="btn-b2c-confirm" class="px-4 py-2 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+          <span data-design-text-token="label-lg">Confirm B2C Payout</span>
+        </button>
+      </footer>
+    </dialog>
+
+    <!-- MODAL 5: Order Execution & Position Details -->
+    <dialog id="position-detail-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="pos-modal-title" class="w-full max-w-xl rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-0 shadow-xl backdrop:bg-light-on-surface/40">
+      <header class="flex items-start justify-between gap-gutter-md px-6 py-4 border-b border-light-outline-variant">
+        <div>
+          <div class="flex items-center gap-gutter-sm">
+            <h2 id="pos-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">BTC/USD · Position Details</h2>
+            <span id="pos-modal-side" class="px-2 py-0.5 rounded-full bg-gain-container text-on-gain-container font-mono text-mono-sm">LONG · 0.45</span>
+          </div>
+          <p class="text-body-sm text-light-on-surface-variant">Execution fills, margin telemetry, and TP/SL protection.</p>
+        </div>
+        <button type="button" id="close-pos-modal" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div class="p-6 flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-xs">
+          <div class="p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant">
+            <span class="block font-label text-label-sm text-light-on-surface-variant">Entry</span>
+            <span id="pm-entry" class="font-mono text-mono-sm font-bold text-light-on-surface tabular-nums">$91,450.00</span>
+          </div>
+          <div class="p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant">
+            <span class="block font-label text-label-sm text-light-on-surface-variant">Mark</span>
+            <span id="pm-mark" class="font-mono text-mono-sm font-bold text-light-on-surface tabular-nums">$94,218.40</span>
+          </div>
+          <div class="p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant">
+            <span class="block font-label text-label-sm text-light-on-surface-variant">Unrealized P&amp;L</span>
+            <span id="pm-pnl" class="font-mono text-mono-sm font-bold text-gain tabular-nums">+$1,245.78</span>
+          </div>
+          <div class="p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant">
+            <span class="block font-label text-label-sm text-light-on-surface-variant">Router</span>
+            <span class="font-mono text-mono-sm font-bold text-light-on-surface">14ms · LP</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface">Take Profit Price</span>
+            <input id="pm-tp" type="number" step="any" class="w-full px-3 py-1.5 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm text-light-on-surface tabular-nums">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface">Stop Loss Price</span>
+            <input id="pm-sl" type="number" step="any" class="w-full px-3 py-1.5 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm text-light-on-surface tabular-nums">
+          </label>
+        </div>
+
+        <div class="p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between text-body-sm">
+          <span class="text-light-on-surface-variant">Last Fill</span>
+          <span id="pm-fill" class="font-mono text-mono-sm text-light-on-surface">ORD-94821 · Kestrel Prime LP · 0.01% slippage</span>
+        </div>
+      </div>
+
+      <footer class="flex items-center justify-between gap-gutter-sm px-6 py-4 bg-light-surface-container-low border-t border-light-outline-variant">
+        <button type="button" id="btn-pm-close-pos" class="px-4 py-2 rounded-sm bg-loss text-on-loss font-label text-label-lg hover:opacity-90">
+          <span data-design-text-token="label-lg">Close Position</span>
+        </button>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" id="btn-pm-cancel" class="px-4 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container">
+            <span data-design-text-token="label-lg">Cancel</span>
+          </button>
+          <button type="button" id="btn-pm-save" class="px-4 py-2 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+            <span data-design-text-token="label-lg">Update TP / SL</span>
+          </button>
+        </div>
+      </footer>
+    </dialog>
+
+    <!-- Live Notification Toast -->
+    <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-sm bg-light-inverse-surface text-light-inverse-on-surface font-body text-body-md shadow-lg flex items-center gap-gutter-sm">
+      <span class="material-symbols-outlined text-[18px] text-gain" aria-hidden="true">check_circle</span>
+      <span id="toast-msg">Order executed</span>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      // --- State ---
+      var state = {
+        cash: 42180.00,
+        activeSymbol: 'BTC/USD',
+        categoryFilter: 'All',
+        searchQuery: '',
+        timeframe: '15m',
+        chartType: 'candles',
+        indicators: { sma: true, ema: false, bb: false, vol: true, rsi: false },
+        drawTool: 'crosshair',
+        hLines: [],
+        leverage: 1,
+        orderSide: 'buy',
+        orderType: 'Market',
+        walletTab: 'deposit',
+        centerTab: 'positions',
+        hoverIndex: -1,
+        hoverY: -1
+      };
+      var recentTrades = [];
+
+      var instruments = [
+        { symbol: 'BTC/USD', name: 'Bitcoin Spot', cls: 'Crypto', price: 94218.40, change: 3.18, high: 95120.00, low: 91045.10, vol: '$2.84B', spread: '0.02%', decimals: 2, icon: 'BTC' },
+        { symbol: 'ETH/USD', name: 'Ethereum Spot', cls: 'Crypto', price: 3412.65, change: 2.45, high: 3480.00, low: 3305.20, vol: '$1.42B', spread: '0.03%', decimals: 2, icon: 'ETH' },
+        { symbol: 'SOL/USD', name: 'Solana Spot', cls: 'Crypto', price: 218.90, change: -1.14, high: 224.50, low: 214.10, vol: '$610M', spread: '0.04%', decimals: 2, icon: 'SOL' },
+        { symbol: 'AAPL', name: 'Apple Inc.', cls: 'Stocks', price: 242.85, change: 1.08, high: 244.10, low: 239.60, vol: '$890M', spread: '0.01%', decimals: 2, icon: 'AAPL' },
+        { symbol: 'NVDA', name: 'NVIDIA Corp.', cls: 'Stocks', price: 146.30, change: 4.12, high: 147.90, low: 140.20, vol: '$3.10B', spread: '0.01%', decimals: 2, icon: 'NVDA' },
+        { symbol: 'TSLA', name: 'Tesla Inc.', cls: 'Stocks', price: 358.40, change: -0.78, high: 364.00, low: 352.10, vol: '$1.95B', spread: '0.02%', decimals: 2, icon: 'TSLA' },
+        { symbol: 'XAU/USD', name: 'Gold Spot (oz)', cls: 'Metals', price: 2648.50, change: 0.92, high: 2655.80, low: 2622.40, vol: '$940M', spread: '0.02%', decimals: 2, icon: 'XAU' },
+        { symbol: 'XAG/USD', name: 'Silver Spot (oz)', cls: 'Metals', price: 31.42, change: 1.64, high: 31.85, low: 30.80, vol: '$280M', spread: '0.03%', decimals: 2, icon: 'XAG' },
+        { symbol: 'EUR/USD', name: 'Euro / US Dollar', cls: 'Forex', price: 1.0564, change: 0.24, high: 1.0592, low: 1.0528, vol: '$4.20B', spread: '0.6 pip', decimals: 4, icon: 'EUR' },
+        { symbol: 'GBP/USD', name: 'British Pound / USD', cls: 'Forex', price: 1.2742, change: -0.18, high: 1.2788, low: 1.2710, vol: '$2.15B', spread: '0.8 pip', decimals: 4, icon: 'GBP' }
+      ];
+
+      var positions = [
+        { symbol: 'BTC/USD', side: 'LONG', qty: 0.45, entry: 91450.00 },
+        { symbol: 'XAU/USD', side: 'LONG', qty: 12.0, entry: 2610.00 },
+        { symbol: 'NVDA', side: 'LONG', qty: 140, entry: 141.80 },
+        { symbol: 'EUR/USD', side: 'SHORT', qty: 15000, entry: 1.0590 }
+      ];
+
+      var ledger = [
+        { type: 'Deposit', gateway: 'M-Pesa STK Push', amount: '+$1,250.00', status: 'Settled', time: 'Today 10:02' },
+        { type: 'Deposit', gateway: 'Stripe (Instant ACH)', amount: '+$15,000.00', status: 'Settled', time: 'Today 09:14' },
+        { type: 'API Ping', gateway: 'Coinbase Commerce', amount: '200 OK (24ms)', status: 'Verified', time: 'Today 08:42' },
+        { type: 'Withdrawal', gateway: 'Wise / SEPA Wire', amount: '-$4,200.00', status: 'Completed', time: 'Yesterday' }
+      ];
+
+      var gateways = [
+        { id: 'mpesa', name: 'Safaricom M-Pesa Daraja', rails: 'M-Pesa STK Push, Paybill C2B & B2C Payouts', mode: 'LIVE', pubKey: 'mpesa_ck_live_9821a7c3f012a4b8', secKey: 'mpesa_cs_live_4419d8e2b10c9a', webhook: 'mpesa_passkey_bfb279f9aa9bdbcf', status: 'Connected' },
+        { id: 'coinbase', name: 'Coinbase Commerce & On-Chain', rails: 'USDT (TRC-20), USDC (Base), BTC, ETH', mode: 'LIVE', pubKey: 'cb_comm_live_9821a7c3f012', secKey: 'cb_sec_8812e9b1d4a7c201', webhook: 'cb_wh_718293a4b5c6', status: 'Connected' },
+        { id: 'stripe', name: 'Stripe Connect', rails: 'Cards, Apple Pay, Instant ACH', mode: 'LIVE', pubKey: 'pk_live_51N8xK2eZvKYlo2C9x8m', secKey: 'sk_live_51N8xK2eZvKYlo2C_94aB', webhook: 'whsec_8f92a1c4e7b02d91', status: 'Connected' },
+        { id: 'paypal', name: 'PayPal Commerce', rails: 'PayPal Balance & Instant Bank', mode: 'LIVE', pubKey: 'AZDxjDScFpQtjWTOUtWKbyN_bDt4OgqaF', secKey: 'EGnHDxD_qRPdaLdZz8iCr8N7_MzF', webhook: 'WH-4K901238XJ9102', status: 'Connected' },
+        { id: 'razorpay', name: 'Razorpay / Bank Wire', rails: 'SEPA, SWIFT & UPI Rails', mode: 'SANDBOX', pubKey: 'rzp_test_1DP5mmOlF5G5ag', secKey: 'rzp_sec_test_91xK2aP8mQ', webhook: 'rzp_wh_test_44120a', status: 'Sandbox' }
+      ];
+
+      // --- Candle Data Generator ---
+      var candlesMap = {};
+      function buildCandles(inst) {
+        var arr = [];
+        var p = inst.price * 0.975;
+        var count = 56;
+        for (var i = 0; i < count; i++) {
+          var volPct = inst.cls === 'Forex' ? 0.0018 : (inst.cls === 'Metals' ? 0.004 : 0.009);
+          var drift = (inst.price - p) / (count - i);
+          var open = p;
+          var close = open + drift + (Math.random() - 0.48) * open * volPct;
+          var high = Math.max(open, close) + Math.random() * open * volPct * 0.6;
+          var low = Math.min(open, close) - Math.random() * open * volPct * 0.6;
+          var vol = 20 + Math.random() * 80;
+          arr.push({ open: open, high: high, low: low, close: close, vol: vol });
+          p = close;
+        }
+        arr[arr.length - 1].close = inst.price;
+        return arr;
+      }
+      instruments.forEach(function (inst) { candlesMap[inst.symbol] = buildCandles(inst); });
+
+      function getActiveInst() {
+        return instruments.find(function (i) { return i.symbol === state.activeSymbol; }) || instruments[0];
+      }
+
+      function fmtPrice(val, dec) {
+        return val.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      }
+      function fmtUSD(val) {
+        return '$' + val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function showToast(msg) {
+        var t = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = msg;
+        t.classList.remove('hidden');
+        clearTimeout(t._timer);
+        t._timer = setTimeout(function () { t.classList.add('hidden'); }, 3200);
+      }
+
+      // --- Render Watchlist ---
+      function renderWatchlist() {
+        var container = document.getElementById('watchlist-rows');
+        var q = state.searchQuery.trim().toLowerCase();
+        var filtered = instruments.filter(function (inst) {
+          var catOk = state.categoryFilter === 'All' || inst.cls === state.categoryFilter;
+          var qOk = !q || inst.symbol.toLowerCase().includes(q) || inst.name.toLowerCase().includes(q) || inst.cls.toLowerCase().includes(q);
+          return catOk && qOk;
+        });
+
+        container.innerHTML = filtered.map(function (inst) {
+          var isSelected = inst.symbol === state.activeSymbol;
+          var isGain = inst.change >= 0;
+          var rowBg = isSelected ? 'bg-light-primary-tint/50' : 'hover:bg-light-surface-container-low';
+          var chgClass = isGain ? 'text-gain bg-gain-container' : 'text-loss bg-loss-container';
+          var sign = isGain ? '+' : '';
+          return '<button type="button" data-sym="' + inst.symbol + '" class="wl-row w-full px-2.5 py-2.5 flex items-center justify-between gap-2 text-left transition-colors duration-state-change ' + rowBg + '">' +
+            '<div>' +
+              '<div class="flex items-center gap-1.5">' +
+                '<span class="font-title text-title-md text-light-on-surface">' + inst.symbol + '</span>' +
+                '<span class="px-1.5 py-0.5 rounded-sm bg-light-surface-container-low font-label text-label-sm text-light-on-surface-variant">' + inst.cls + '</span>' +
+              '</div>' +
+              '<span class="text-body-sm text-light-on-surface-variant">' + inst.name + '</span>' +
+            '</div>' +
+            '<div class="text-right tabular-nums">' +
+              '<div class="font-mono text-mono-md text-light-on-surface font-bold">' + (inst.cls === 'Forex' ? '' : '$') + fmtPrice(inst.price, inst.decimals) + '</div>' +
+              '<span class="inline-block px-1.5 py-0.5 rounded-sm font-mono text-mono-sm ' + chgClass + '">' + sign + inst.change.toFixed(2) + '%</span>' +
+            '</div>' +
+          '</button>';
+        }).join('');
+
+        container.querySelectorAll('.wl-row').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.activeSymbol = btn.getAttribute('data-sym');
+            state.hoverIndex = -1;
+            updateAll();
+          });
+        });
+      }
+
+      // --- Render Header & Active Instrument ---
+      function renderActiveHeader() {
+        var inst = getActiveInst();
+        var prefix = inst.cls === 'Forex' ? '' : '$';
+        document.getElementById('active-icon-box').textContent = inst.icon;
+        document.getElementById('active-symbol').textContent = inst.symbol;
+        document.getElementById('active-class-badge').textContent = inst.cls;
+        document.getElementById('active-name').textContent = inst.name + ' · Real-Time Feed';
+        document.getElementById('active-price').textContent = prefix + fmtPrice(inst.price, inst.decimals);
+        document.getElementById('active-high').textContent = prefix + fmtPrice(inst.high, inst.decimals);
+        document.getElementById('active-low').textContent = prefix + fmtPrice(inst.low, inst.decimals);
+        document.getElementById('active-vol').textContent = inst.vol;
+        document.getElementById('active-spread').textContent = inst.spread;
+
+        var chgEl = document.getElementById('active-change');
+        var isGain = inst.change >= 0;
+        chgEl.textContent = (isGain ? '+' : '') + inst.change.toFixed(2) + '%';
+        chgEl.className = 'font-mono text-mono-md px-2 py-0.5 rounded-sm tabular-nums ' + (isGain ? 'bg-gain-container text-on-gain-container' : 'bg-loss-container text-on-loss-container');
+
+        document.getElementById('ticket-symbol').textContent = inst.symbol;
+        document.getElementById('ob-mid').textContent = prefix + fmtPrice(inst.price, inst.decimals);
+      }
+
+      // --- Render Portfolio & Positions ---
+      function renderPositions() {
+        var totalUnrealized = 0;
+        var totalNotional = 0;
+        var tbody = document.getElementById('positions-tbody');
+
+        tbody.innerHTML = positions.map(function (pos, idx) {
+          var inst = instruments.find(function (i) { return i.symbol === pos.symbol; }) || instruments[0];
+          var diff = pos.side === 'LONG' ? (inst.price - pos.entry) : (pos.entry - inst.price);
+          var pnl = diff * pos.qty;
+          totalUnrealized += pnl;
+          totalNotional += inst.price * pos.qty * (inst.cls === 'Forex' ? 0.05 : 1);
+          var pnlClass = pnl >= 0 ? 'text-gain' : 'text-loss';
+          var sideClass = pos.side === 'LONG' ? 'bg-gain-container text-on-gain-container' : 'bg-loss-container text-on-loss-container';
+
+          return '<tr>' +
+            '<td class="py-2 font-label text-label-md text-light-on-surface"><button type="button" data-detail-idx="' + idx + '" class="pos-detail-btn hover:text-light-primary hover:underline text-left">' + pos.symbol + '</button></td>' +
+            '<td class="py-2"><span class="px-1.5 py-0.5 rounded-sm font-label text-label-sm ' + sideClass + '">' + pos.side + '</span></td>' +
+            '<td class="py-2 font-mono text-mono-sm text-light-on-surface text-right tabular-nums">' + pos.qty + '</td>' +
+            '<td class="py-2 font-mono text-mono-sm font-bold text-right tabular-nums ' + pnlClass + '">' + (pnl >= 0 ? '+' : '-') + fmtUSD(Math.abs(pnl)) + '</td>' +
+            '<td class="py-2 text-right"><button type="button" data-close-idx="' + idx + '" class="close-pos-btn px-2 py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container">Close</button></td>' +
+          '</tr>';
+        }).join('');
+
+        if (positions.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-body-sm text-light-on-surface-variant">No open positions. Place a Buy or Sell order to open one.</td></tr>';
+        }
+
+        tbody.querySelectorAll('.pos-detail-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openPosDetailModal(parseInt(btn.getAttribute('data-detail-idx'), 10));
+          });
+        });
+
+        tbody.querySelectorAll('.close-pos-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var idx = parseInt(btn.getAttribute('data-close-idx'), 10);
+            var pos = positions[idx];
+            var inst = instruments.find(function (i) { return i.symbol === pos.symbol; });
+            var pnl = (pos.side === 'LONG' ? (inst.price - pos.entry) : (pos.entry - inst.price)) * pos.qty;
+            state.cash += (pos.entry * pos.qty * (inst.cls === 'Forex' ? 0.05 : 0.25)) + pnl;
+            positions.splice(idx, 1);
+            showToast('Closed ' + pos.symbol + ' (' + (pnl >= 0 ? '+' : '-') + fmtUSD(Math.abs(pnl)) + ')');
+            updateAll();
+          });
+        });
+
+        var equity = state.cash + 106740.50 + totalUnrealized;
+        document.getElementById('hdr-equity').textContent = fmtUSD(equity);
+        document.getElementById('hdr-cash').textContent = fmtUSD(state.cash);
+        document.getElementById('ticket-avail').textContent = fmtUSD(state.cash);
+        document.getElementById('modal-cash-bal').textContent = fmtUSD(state.cash);
+        var paEq = document.getElementById('pa-equity');
+        var paCash = document.getElementById('pa-cash');
+        if (paEq) paEq.textContent = fmtUSD(equity);
+        if (paCash) paCash.textContent = fmtUSD(state.cash);
+      }
+
+      // --- Render Live Ticker Tape ---
+      function renderTickerTape() {
+        var el = document.getElementById('ticker-tape');
+        if (!el) return;
+        el.innerHTML = instruments.map(function (inst) {
+          var isGain = inst.change >= 0;
+          var chgCls = isGain ? 'text-gain' : 'text-loss';
+          var prefix = inst.cls === 'Forex' ? '' : '$';
+          return '<button type="button" data-tape-sym="' + inst.symbol + '" class="tape-item inline-flex items-center gap-1.5 hover:text-light-primary transition-colors">' +
+            '<span class="font-bold text-light-on-surface">' + inst.symbol + '</span>' +
+            '<span class="text-light-on-surface">' + prefix + fmtPrice(inst.price, inst.decimals) + '</span>' +
+            '<span class="' + chgCls + '">' + (isGain ? '+' : '') + inst.change.toFixed(2) + '%</span>' +
+          '</button>';
+        }).join('<span class="text-light-outline-variant">|</span>');
+        el.querySelectorAll('.tape-item').forEach(function (b) {
+          b.addEventListener('click', function () {
+            state.activeSymbol = b.getAttribute('data-tape-sym');
+            state.hoverIndex = -1;
+            updateAll();
+          });
+        });
+      }
+
+      // --- Render Order Book with Depth Bars ---
+      function renderOrderBook() {
+        var inst = getActiveInst();
+        var step = inst.price * 0.0005;
+        var asksHtml = '';
+        var bidsHtml = '';
+        for (var i = 4; i >= 1; i--) {
+          var ap = inst.price + step * i;
+          var asz = (0.4 + Math.random() * 2.2).toFixed(2);
+          var aw = Math.min(95, Math.round((parseFloat(asz) / 2.6) * 100));
+          asksHtml += '<div class="relative grid grid-cols-3 px-1.5 py-0.5 rounded-sm overflow-hidden">' +
+            '<div class="absolute inset-y-0 right-0 bg-loss-container/40 pointer-events-none" style="width:' + aw + '%"></div>' +
+            '<span class="relative text-loss">' + fmtPrice(ap, inst.decimals) + '</span>' +
+            '<span class="relative text-right text-light-on-surface">' + asz + '</span>' +
+            '<span class="relative text-right text-light-on-surface-variant">' + fmtUSD(ap * asz).replace('.00','') + '</span>' +
+          '</div>';
+        }
+        for (var j = 1; j <= 4; j++) {
+          var bp = inst.price - step * j;
+          var bsz = (0.4 + Math.random() * 2.2).toFixed(2);
+          var bw = Math.min(95, Math.round((parseFloat(bsz) / 2.6) * 100));
+          bidsHtml += '<div class="relative grid grid-cols-3 px-1.5 py-0.5 rounded-sm overflow-hidden">' +
+            '<div class="absolute inset-y-0 right-0 bg-gain-container/40 pointer-events-none" style="width:' + bw + '%"></div>' +
+            '<span class="relative text-gain">' + fmtPrice(bp, inst.decimals) + '</span>' +
+            '<span class="relative text-right text-light-on-surface">' + bsz + '</span>' +
+            '<span class="relative text-right text-light-on-surface-variant">' + fmtUSD(bp * bsz).replace('.00','') + '</span>' +
+          '</div>';
+        }
+        document.getElementById('ob-asks').innerHTML = asksHtml;
+        document.getElementById('ob-bids').innerHTML = bidsHtml;
+        var spreadEl = document.getElementById('ob-spread-val');
+        if (spreadEl) spreadEl.textContent = inst.spread;
+      }
+
+      // --- Render Recent Trades (Time & Sales) ---
+      function pushRecentTrade(inst) {
+        var now = new Date();
+        var ts = now.toTimeString().slice(0, 8);
+        var isBuy = Math.random() > 0.46;
+        var sz = inst.cls === 'Forex' ? (1000 + Math.floor(Math.random() * 9000)) : (0.02 + Math.random() * 1.4).toFixed(3);
+        recentTrades.unshift({ time: ts, price: inst.price, decimals: inst.decimals, size: sz, isBuy: isBuy });
+        if (recentTrades.length > 14) recentTrades.pop();
+      }
+      function renderRecentTrades() {
+        var tbody = document.getElementById('recent-trades-tbody');
+        if (!tbody) return;
+        tbody.innerHTML = recentTrades.map(function (t) {
+          return '<tr>' +
+            '<td class="py-1 text-light-on-surface-variant">' + t.time + '</td>' +
+            '<td class="py-1 ' + (t.isBuy ? 'text-gain' : 'text-loss') + '">' + fmtPrice(t.price, t.decimals) + '</td>' +
+            '<td class="py-1 text-right text-light-on-surface">' + t.size + '</td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      // --- Render Funding & API Ledger ---
+      function renderLedger() {
+        document.getElementById('ledger-list').innerHTML = ledger.map(function (item) {
+          return '<div class="py-2 flex items-center justify-between gap-2">' +
+            '<div>' +
+              '<div class="font-label text-label-md text-light-on-surface">' + item.type + ' · ' + item.gateway + '</div>' +
+              '<div class="text-body-sm text-light-on-surface-variant">' + item.time + '</div>' +
+            '</div>' +
+            '<div class="text-right">' +
+              '<div class="font-mono text-mono-sm text-light-on-surface tabular-nums">' + item.amount + '</div>' +
+              '<span class="px-1.5 py-0.5 rounded-sm bg-gain-container text-on-gain-container font-label text-label-sm">' + item.status + '</span>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      // --- Render Order Ticket ---
+      function renderOrderTicket() {
+        var inst = getActiveInst();
+        var prefix = inst.cls === 'Forex' ? '' : '$';
+        var halfSpread = inst.price * 0.0001;
+        document.getElementById('quote-bid').textContent = prefix + fmtPrice(inst.price - halfSpread, inst.decimals);
+        document.getElementById('quote-ask').textContent = prefix + fmtPrice(inst.price + halfSpread, inst.decimals);
+        var usd = parseFloat(document.getElementById('input-order-usd').value) || 0;
+        var exposure = usd * state.leverage;
+        var qty = exposure / inst.price;
+        var fee = exposure * 0.0005;
+        document.getElementById('ticket-est-qty').textContent = qty.toFixed(inst.cls === 'Forex' ? 0 : 4) + ' ' + inst.symbol.split('/')[0] + (state.leverage > 1 ? ' (' + state.leverage + 'x)' : '');
+        document.getElementById('ticket-fee').textContent = fmtUSD(fee);
+      }
+
+      // --- Interactive HTML5 Canvas Chart ---
+      function drawChart() {
+        var canvas = document.getElementById('trading-chart');
+        if (!canvas) return;
+        var rect = canvas.getBoundingClientRect();
+        var dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.max(300, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(240, Math.floor(rect.height * dpr));
+        var ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+
+        var W = rect.width;
+        var H = rect.height;
+        var inst = getActiveInst();
+        var candles = candlesMap[inst.symbol];
+        var padL = 12, padR = 68, padT = 16, padB = state.indicators.rsi ? 76 : 24;
+        var plotW = W - padL - padR;
+        var plotH = H - padT - padB;
+
+        ctx.clearRect(0, 0, W, H);
+
+        // Min/Max
+        var minP = Infinity, maxP = -Infinity, maxVol = 0;
+        candles.forEach(function (c) {
+          if (c.low < minP) minP = c.low;
+          if (c.high > maxP) maxP = c.high;
+          if (c.vol > maxVol) maxVol = c.vol;
+        });
+        var range = (maxP - minP) || 1;
+        minP -= range * 0.06;
+        maxP += range * 0.06;
+        range = maxP - minP;
+
+        function yOf(p) { return padT + plotH - ((p - minP) / range) * plotH; }
+        var stepX = plotW / candles.length;
+
+        // Horizontal Grid & Price Axis
+        ctx.strokeStyle = '#E0E3E7';
+        ctx.lineWidth = 1;
+        ctx.fillStyle = '#434655';
+        ctx.font = '11px "Space Mono", monospace';
+        for (var g = 0; g <= 4; g++) {
+          var py = padT + (plotH / 4) * g;
+          var pVal = maxP - (range / 4) * g;
+          ctx.beginPath();
+          ctx.moveTo(padL, py);
+          ctx.lineTo(W - padR, py);
+          ctx.stroke();
+          ctx.fillText(fmtPrice(pVal, inst.decimals), W - padR + 6, py + 4);
+        }
+
+        // X-Axis Time Labels
+        var nowMs = Date.now();
+        var tfMins = { '1m': 1, '5m': 5, '15m': 15, '1H': 60, '4H': 240, '1D': 1440 }[state.timeframe] || 15;
+        ctx.fillStyle = '#434655';
+        for (var tx = 0; tx < candles.length; tx += 10) {
+          var tDate = new Date(nowMs - (candles.length - 1 - tx) * tfMins * 60000);
+          var tLbl = state.timeframe === '1D'
+            ? (tDate.getMonth() + 1) + '/' + tDate.getDate()
+            : tDate.toTimeString().slice(0, 5);
+          ctx.fillText(tLbl, padL + tx * stepX, padT + plotH + 14);
+        }
+
+        // Bollinger Bands (20, 2)
+        if (state.indicators.bb) {
+          var upperPts = [], lowerPts = [];
+          for (var b = 0; b < candles.length; b++) {
+            var bWin = Math.min(20, b + 1);
+            var bSum = 0;
+            for (var bk = b - bWin + 1; bk <= b; bk++) bSum += candles[bk].close;
+            var mean = bSum / bWin;
+            var sq = 0;
+            for (var bk2 = b - bWin + 1; bk2 <= b; bk2++) {
+              var d = candles[bk2].close - mean;
+              sq += d * d;
+            }
+            var sd = Math.sqrt(sq / bWin);
+            var bx = padL + b * stepX + stepX / 2;
+            upperPts.push({ x: bx, y: yOf(mean + 2 * sd) });
+            lowerPts.push({ x: bx, y: yOf(mean - 2 * sd) });
+          }
+          ctx.beginPath();
+          upperPts.forEach(function (pt, idx2) { if (idx2 === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y); });
+          for (var rev = lowerPts.length - 1; rev >= 0; rev--) ctx.lineTo(lowerPts[rev].x, lowerPts[rev].y);
+          ctx.closePath();
+          ctx.fillStyle = 'rgba(0, 55, 176, 0.06)';
+          ctx.fill();
+
+          ctx.strokeStyle = 'rgba(0, 55, 176, 0.45)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          upperPts.forEach(function (pt, idx2) { if (idx2 === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y); });
+          ctx.stroke();
+          ctx.beginPath();
+          lowerPts.forEach(function (pt, idx2) { if (idx2 === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y); });
+          ctx.stroke();
+        }
+
+        // Volume Bars
+        if (state.indicators.vol) {
+          candles.forEach(function (c, i) {
+            var x = padL + i * stepX + stepX * 0.18;
+            var bw = Math.max(2, stepX * 0.64);
+            var vh = (c.vol / maxVol) * (plotH * 0.18);
+            ctx.fillStyle = c.close >= c.open ? 'rgba(17, 106, 60, 0.18)' : 'rgba(186, 26, 26, 0.18)';
+            ctx.fillRect(x, padT + plotH - vh, bw, vh);
+          });
+        }
+
+        // Candles or Area
+        if (state.chartType === 'area') {
+          ctx.beginPath();
+          candles.forEach(function (c, i) {
+            var cx = padL + i * stepX + stepX / 2;
+            var cy = yOf(c.close);
+            if (i === 0) ctx.moveTo(cx, cy);
+            else ctx.lineTo(cx, cy);
+          });
+          ctx.strokeStyle = '#0037B0';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.lineTo(padL + (candles.length - 1) * stepX + stepX / 2, padT + plotH);
+          ctx.lineTo(padL + stepX / 2, padT + plotH);
+          ctx.closePath();
+          ctx.fillStyle = 'rgba(29, 78, 216, 0.10)';
+          ctx.fill();
+        } else {
+          candles.forEach(function (c, i) {
+            var cx = padL + i * stepX + stepX / 2;
+            var bw = Math.max(3, stepX * 0.62);
+            var isUp = c.close >= c.open;
+            var col = isUp ? '#116A3C' : '#BA1A1A';
+            ctx.strokeStyle = col;
+            ctx.fillStyle = col;
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(cx, yOf(c.high));
+            ctx.lineTo(cx, yOf(c.low));
+            ctx.stroke();
+            var topY = yOf(Math.max(c.open, c.close));
+            var botY = yOf(Math.min(c.open, c.close));
+            ctx.fillRect(cx - bw / 2, topY, bw, Math.max(2, botY - topY));
+          });
+        }
+
+        // SMA 20 Overlay
+        if (state.indicators.sma) {
+          ctx.beginPath();
+          ctx.strokeStyle = '#1D4ED8';
+          ctx.lineWidth = 1.5;
+          var started = false;
+          for (var s = 0; s < candles.length; s++) {
+            var win = Math.min(20, s + 1);
+            var sum = 0;
+            for (var k = s - win + 1; k <= s; k++) sum += candles[k].close;
+            var smaVal = sum / win;
+            var sx = padL + s * stepX + stepX / 2;
+            var sy = yOf(smaVal);
+            if (!started) { ctx.moveTo(sx, sy); started = true; } else ctx.lineTo(sx, sy);
+          }
+          ctx.stroke();
+        }
+
+        // EMA 50 Overlay
+        if (state.indicators.ema) {
+          ctx.beginPath();
+          ctx.strokeStyle = '#A73A00';
+          ctx.lineWidth = 1.5;
+          var ema = candles[0].close;
+          var kMult = 2 / 21;
+          candles.forEach(function (c, i) {
+            ema = c.close * kMult + ema * (1 - kMult);
+            var ex = padL + i * stepX + stepX / 2;
+            var ey = yOf(ema);
+            if (i === 0) ctx.moveTo(ex, ey); else ctx.lineTo(ex, ey);
+          });
+          ctx.stroke();
+        }
+
+        // User-drawn Horizontal Support/Resistance Lines
+        state.hLines.forEach(function (hl) {
+          if (hl.symbol !== inst.symbol) return;
+          var hy = yOf(hl.price);
+          if (hy < padT || hy > padT + plotH) return;
+          ctx.save();
+          ctx.strokeStyle = '#0037B0';
+          ctx.lineWidth = 1.2;
+          ctx.setLineDash([6, 3]);
+          ctx.beginPath();
+          ctx.moveTo(padL, hy);
+          ctx.lineTo(W - padR, hy);
+          ctx.stroke();
+          ctx.fillStyle = '#0037B0';
+          ctx.fillRect(W - padR + 2, hy - 8, padR - 4, 16);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillText(fmtPrice(hl.price, inst.decimals), W - padR + 6, hy + 4);
+          ctx.restore();
+        });
+
+        // RSI Sub-Panel
+        if (state.indicators.rsi) {
+          var rsiTop = padT + plotH + 20;
+          var rsiH = H - rsiTop - 8;
+          ctx.strokeStyle = '#C4C5D7';
+          ctx.strokeRect(padL, rsiTop, plotW, rsiH);
+          ctx.beginPath();
+          ctx.strokeStyle = '#A73A00';
+          ctx.lineWidth = 1.4;
+          candles.forEach(function (c, i) {
+            var rsi = 45 + Math.sin(i * 0.35) * 18 + (c.close >= c.open ? 6 : -6);
+            var rx = padL + i * stepX + stepX / 2;
+            var ry = rsiTop + rsiH - (Math.max(10, Math.min(90, rsi)) / 100) * rsiH;
+            if (i === 0) ctx.moveTo(rx, ry); else ctx.lineTo(rx, ry);
+          });
+          ctx.stroke();
+          ctx.fillStyle = '#434655';
+          ctx.fillText('RSI(14)', padL + 4, rsiTop + 12);
+        }
+
+        // Live Price Dashed Line & Tag on Right Axis
+        var lastY = yOf(inst.price);
+        var liveCol = inst.change >= 0 ? '#116A3C' : '#BA1A1A';
+        ctx.save();
+        ctx.setLineDash([3, 3]);
+        ctx.strokeStyle = liveCol;
+        ctx.beginPath();
+        ctx.moveTo(padL, lastY);
+        ctx.lineTo(W - padR, lastY);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = liveCol;
+        ctx.fillRect(W - padR + 2, lastY - 9, padR - 4, 18);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText(fmtPrice(inst.price, inst.decimals), W - padR + 6, lastY + 4);
+
+        // Crosshair
+        var idx = state.hoverIndex >= 0 ? state.hoverIndex : candles.length - 1;
+        var hc = candles[idx];
+        document.getElementById('ohlc-o').textContent = fmtPrice(hc.open, inst.decimals);
+        document.getElementById('ohlc-h').textContent = fmtPrice(hc.high, inst.decimals);
+        document.getElementById('ohlc-l').textContent = fmtPrice(hc.low, inst.decimals);
+        document.getElementById('ohlc-c').textContent = fmtPrice(hc.close, inst.decimals);
+        document.getElementById('ohlc-c').className = hc.close >= hc.open ? 'text-gain' : 'text-loss';
+
+        if (state.hoverIndex >= 0) {
+          var hx = padL + state.hoverIndex * stepX + stepX / 2;
+          ctx.save();
+          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = '#747686';
+          ctx.beginPath();
+          ctx.moveTo(hx, padT);
+          ctx.lineTo(hx, padT + plotH);
+          ctx.stroke();
+          if (state.hoverY >= padT && state.hoverY <= padT + plotH) {
+            ctx.beginPath();
+            ctx.moveTo(padL, state.hoverY);
+            ctx.lineTo(W - padR, state.hoverY);
+            ctx.stroke();
+            var hoverPrice = maxP - ((state.hoverY - padT) / plotH) * range;
+            ctx.fillStyle = '#2D3134';
+            ctx.fillRect(W - padR + 2, state.hoverY - 9, padR - 4, 18);
+            ctx.fillStyle = '#EEF1F5';
+            ctx.fillText(fmtPrice(hoverPrice, inst.decimals), W - padR + 6, state.hoverY + 4);
+          }
+          ctx.restore();
+        }
+      }
+
+      // --- Render Gateways Modal ---
+      function renderGateways() {
+        var container = document.getElementById('gateways-list');
+        container.innerHTML = gateways.map(function (gw, idx) {
+          var badgeCls = gw.mode === 'LIVE' ? 'bg-gain-container text-on-gain-container' : 'bg-warning-container text-on-warning-container';
+          return '<div class="p-gutter-lg rounded border border-light-outline-variant bg-light-surface-container-low/50 flex flex-col gap-gutter-md">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2">' +
+              '<div>' +
+                '<div class="flex items-center gap-2">' +
+                  '<h3 class="font-title text-title-md text-light-on-surface">' + gw.name + '</h3>' +
+                  '<span class="px-2 py-0.5 rounded-full font-label text-label-sm ' + badgeCls + '">' + gw.mode + '</span>' +
+                '</div>' +
+                '<p class="text-body-sm text-light-on-surface-variant">' + gw.rails + '</p>' +
+              '</div>' +
+              '<div class="flex items-center gap-2">' +
+                '<button type="button" data-gw-mode="' + idx + '" class="gw-mode-btn px-2.5 py-1 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container">Switch Mode</button>' +
+                '<button type="button" data-gw-test="' + idx + '" class="gw-test-btn px-2.5 py-1 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container">Test Connection</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">' +
+              '<label class="flex flex-col gap-1">' +
+                '<span class="font-label text-label-sm text-light-on-surface-variant">Publishable / Client Key</span>' +
+                '<input type="text" data-gw-pub="' + idx + '" value="' + gw.pubKey + '" class="px-2.5 py-1.5 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm text-light-on-surface">' +
+              '</label>' +
+              '<label class="flex flex-col gap-1">' +
+                '<span class="font-label text-label-sm text-light-on-surface-variant">Secret API Key</span>' +
+                '<input type="password" data-gw-sec="' + idx + '" value="' + gw.secKey + '" class="px-2.5 py-1.5 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm text-light-on-surface">' +
+              '</label>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        container.querySelectorAll('.gw-mode-btn').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var idx = parseInt(b.getAttribute('data-gw-mode'), 10);
+            gateways[idx].mode = gateways[idx].mode === 'LIVE' ? 'SANDBOX' : 'LIVE';
+            renderGateways();
+          });
+        });
+
+        container.querySelectorAll('.gw-test-btn').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var idx = parseInt(b.getAttribute('data-gw-test'), 10);
+            var ms = 14 + Math.floor(Math.random() * 25);
+            ledger.unshift({ type: 'API Ping', gateway: gateways[idx].name, amount: '200 OK (' + ms + 'ms)', status: 'Verified', time: 'Just now' });
+            renderLedger();
+            showToast(gateways[idx].name + ' verified (' + ms + 'ms)');
+          });
+        });
+      }
+
+      function updateAll() {
+        renderTickerTape();
+        renderActiveHeader();
+        renderWatchlist();
+        renderPositions();
+        renderOrderBook();
+        renderRecentTrades();
+        renderLedger();
+        renderOrderTicket();
+        drawChart();
+      }
+
+      // --- Event Bindings ---
+      document.getElementById('market-search').addEventListener('input', function (e) {
+        state.searchQuery = e.target.value;
+        renderWatchlist();
+      });
+
+      function setCategory(cat) {
+        state.categoryFilter = cat;
+        document.querySelectorAll('.cat-tab').forEach(function (b) {
+          var active = b.getAttribute('data-cat') === cat;
+          b.className = active
+            ? 'cat-tab px-3 py-1 rounded-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-md'
+            : 'cat-tab px-3 py-1 rounded-sm text-light-on-surface-variant font-label text-label-md hover:text-light-on-surface';
+        });
+        document.querySelectorAll('.wl-cat').forEach(function (b) {
+          var active = b.getAttribute('data-cat') === cat;
+          b.className = active
+            ? 'wl-cat px-2.5 py-1 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm'
+            : 'wl-cat px-2.5 py-1 rounded-sm bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface';
+        });
+        renderWatchlist();
+      }
+      document.querySelectorAll('.cat-tab, .wl-cat').forEach(function (b) {
+        b.addEventListener('click', function () { setCategory(b.getAttribute('data-cat')); });
+      });
+
+      // Timeframes & Chart Type & Indicators
+      document.querySelectorAll('.tf-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          state.timeframe = b.getAttribute('data-tf');
+          document.querySelectorAll('.tf-btn').forEach(function (x) {
+            x.className = x === b
+              ? 'tf-btn px-2.5 py-1 rounded-sm font-mono text-mono-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-bold'
+              : 'tf-btn px-2.5 py-1 rounded-sm font-mono text-mono-sm text-light-on-surface-variant hover:text-light-on-surface';
+          });
+          candlesMap[state.activeSymbol] = buildCandles(getActiveInst());
+          drawChart();
+        });
+      });
+
+      document.getElementById('btn-chart-candles').addEventListener('click', function () {
+        state.chartType = 'candles';
+        this.className = 'px-2.5 py-1 rounded-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-sm';
+        document.getElementById('btn-chart-area').className = 'px-2.5 py-1 rounded-sm text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface';
+        drawChart();
+      });
+      document.getElementById('btn-chart-area').addEventListener('click', function () {
+        state.chartType = 'area';
+        this.className = 'px-2.5 py-1 rounded-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-sm';
+        document.getElementById('btn-chart-candles').className = 'px-2.5 py-1 rounded-sm text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface';
+        drawChart();
+      });
+
+      document.querySelectorAll('.ind-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var key = b.getAttribute('data-ind');
+          state.indicators[key] = !state.indicators[key];
+          b.className = state.indicators[key]
+            ? 'ind-btn px-2.5 py-1 rounded-sm border border-light-primary bg-light-primary-tint text-light-on-primary-tint font-mono text-mono-sm'
+            : 'ind-btn px-2.5 py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant font-mono text-mono-sm';
+          document.getElementById('ohlc-rsi-wrap').classList.toggle('hidden', !state.indicators.rsi);
+          drawChart();
+        });
+      });
+
+      // Chart Drawing Tools & Crosshair
+      document.querySelectorAll('.draw-tool-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          state.drawTool = b.getAttribute('data-tool');
+          document.querySelectorAll('.draw-tool-btn').forEach(function (x) {
+            x.className = x === b
+              ? 'draw-tool-btn w-8 h-8 rounded-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant flex items-center justify-center'
+              : 'draw-tool-btn w-8 h-8 rounded-sm text-light-on-surface-variant hover:text-light-on-surface flex items-center justify-center';
+          });
+        });
+      });
+      document.getElementById('btn-clear-drawings').addEventListener('click', function () {
+        state.hLines = state.hLines.filter(function (hl) { return hl.symbol !== state.activeSymbol; });
+        drawChart();
+        showToast('Cleared price lines on ' + state.activeSymbol);
+      });
+
+      var chartEl = document.getElementById('trading-chart');
+      chartEl.addEventListener('mousemove', function (e) {
+        var rect = chartEl.getBoundingClientRect();
+        var x = e.clientX - rect.left - 12;
+        var y = e.clientY - rect.top;
+        var plotW = rect.width - 80;
+        var candles = candlesMap[state.activeSymbol];
+        var idx = Math.floor((x / plotW) * candles.length);
+        state.hoverY = y;
+        if (idx >= 0 && idx < candles.length) {
+          state.hoverIndex = idx;
+          drawChart();
+        }
+      });
+      chartEl.addEventListener('mouseleave', function () {
+        state.hoverIndex = -1;
+        state.hoverY = -1;
+        drawChart();
+      });
+      chartEl.addEventListener('click', function (e) {
+        if (state.drawTool !== 'hline') return;
+        var rect = chartEl.getBoundingClientRect();
+        var y = e.clientY - rect.top;
+        var padT = 16, padB = state.indicators.rsi ? 76 : 24;
+        var plotH = rect.height - padT - padB;
+        if (y < padT || y > padT + plotH) return;
+        var candles = candlesMap[state.activeSymbol];
+        var minP = Infinity, maxP = -Infinity;
+        candles.forEach(function (c) {
+          if (c.low < minP) minP = c.low;
+          if (c.high > maxP) maxP = c.high;
+        });
+        var range = (maxP - minP) || 1;
+        minP -= range * 0.06;
+        maxP += range * 0.06;
+        range = maxP - minP;
+        var price = maxP - ((y - padT) / plotH) * range;
+        state.hLines.push({ symbol: state.activeSymbol, price: price });
+        drawChart();
+        showToast('Added price line @ ' + fmtPrice(price, getActiveInst().decimals));
+      });
+
+      // Center Tabs
+      document.querySelectorAll('.center-tab').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var t = b.getAttribute('data-center-tab');
+          state.centerTab = t;
+          document.querySelectorAll('.center-tab').forEach(function (x) {
+            var active = x === b;
+            x.setAttribute('aria-selected', active ? 'true' : 'false');
+            x.className = active
+              ? 'center-tab px-2.5 py-1 rounded-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-sm'
+              : 'center-tab px-2.5 py-1 rounded-sm text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface';
+          });
+          document.getElementById('panel-positions').classList.toggle('hidden', t !== 'positions');
+          document.getElementById('panel-orderbook').classList.toggle('hidden', t !== 'orderbook');
+          document.getElementById('panel-trades').classList.toggle('hidden', t !== 'trades');
+          document.getElementById('panel-ledger').classList.toggle('hidden', t !== 'ledger');
+        });
+      });
+
+      // Order Ticket
+      function setSide(side) {
+        state.orderSide = side;
+        var buyBtn = document.getElementById('side-buy');
+        var sellBtn = document.getElementById('side-sell');
+        var execBtn = document.getElementById('btn-place-order');
+        var execLbl = document.getElementById('btn-place-order-label');
+        if (side === 'buy') {
+          buyBtn.className = 'py-1.5 rounded-sm bg-gain text-on-gain font-label text-label-lg';
+          sellBtn.className = 'py-1.5 rounded-sm text-light-on-surface-variant font-label text-label-lg hover:text-light-on-surface';
+          execBtn.className = 'w-full inline-flex items-center justify-center gap-gutter-sm px-4 py-2.5 rounded-sm bg-gain text-on-gain font-label text-label-lg transition-opacity duration-state-change hover:opacity-90';
+          execLbl.textContent = 'Place Buy Order';
+        } else {
+          sellBtn.className = 'py-1.5 rounded-sm bg-loss text-on-loss font-label text-label-lg';
+          buyBtn.className = 'py-1.5 rounded-sm text-light-on-surface-variant font-label text-label-lg hover:text-light-on-surface';
+          execBtn.className = 'w-full inline-flex items-center justify-center gap-gutter-sm px-4 py-2.5 rounded-sm bg-loss text-on-loss font-label text-label-lg transition-opacity duration-state-change hover:opacity-90';
+          execLbl.textContent = 'Place Sell Order';
+        }
+      }
+      document.getElementById('side-buy').addEventListener('click', function () { setSide('buy'); });
+      document.getElementById('side-sell').addEventListener('click', function () { setSide('sell'); });
+
+      document.querySelectorAll('.otype-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          state.orderType = b.getAttribute('data-otype');
+          document.querySelectorAll('.otype-btn').forEach(function (x) {
+            x.className = x === b
+              ? 'otype-btn px-2.5 py-0.5 rounded-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-sm'
+              : 'otype-btn px-2.5 py-0.5 rounded-sm text-light-on-surface-variant font-label text-label-sm';
+          });
+          var wrap = document.getElementById('limit-price-wrap');
+          wrap.classList.toggle('hidden', state.orderType === 'Market');
+          wrap.classList.toggle('flex', state.orderType === 'Limit');
+          if (state.orderType === 'Limit') {
+            document.getElementById('input-limit-price').value = getActiveInst().price;
+          }
+        });
+      });
+
+      document.getElementById('input-order-usd').addEventListener('input', renderOrderTicket);
+      document.getElementById('select-leverage').addEventListener('change', function (e) {
+        state.leverage = parseInt(e.target.value, 10) || 1;
+        renderOrderTicket();
+      });
+      document.querySelectorAll('.pct-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var pct = parseFloat(b.getAttribute('data-pct'));
+          document.getElementById('input-order-usd').value = Math.floor(state.cash * pct);
+          renderOrderTicket();
+        });
+      });
+
+      document.getElementById('btn-place-order').addEventListener('click', function () {
+        var usd = parseFloat(document.getElementById('input-order-usd').value) || 0;
+        if (usd < 10 || usd > state.cash) {
+          showToast('Enter an order between $10 and available cash.');
+          return;
+        }
+        var inst = getActiveInst();
+        var exposure = usd * state.leverage;
+        var qty = parseFloat((exposure / inst.price).toFixed(inst.cls === 'Forex' ? 0 : 4));
+        state.cash -= usd * 0.25; // margin allocation
+        positions.unshift({ symbol: inst.symbol, side: state.orderSide === 'buy' ? 'LONG' : 'SHORT', qty: qty, entry: inst.price });
+        showToast((state.orderSide === 'buy' ? 'Bought ' : 'Sold ') + qty + ' ' + inst.symbol + (state.leverage > 1 ? ' (' + state.leverage + 'x)' : '') + ' @ ' + fmtPrice(inst.price, inst.decimals));
+        updateAll();
+      });
+
+      // Wallet Modal
+      var walletModal = document.getElementById('wallet-modal');
+      var cryptoAddresses = {
+        'USDT-TRC20': { addr: 'TX9k8mPqR4vL2nWz7cY1aB6eH3dJ9uK5fM', sym: 'USDT', rate: 1 },
+        'USDC-BASE': { addr: '0x742d35Cc6634C0532925a3b844Bc454e4438f44e', sym: 'USDC', rate: 1 },
+        'BTC-MAIN': { addr: 'bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh', sym: 'BTC', rate: 94218.40 },
+        'ETH-ERC20': { addr: '0x88a9E1C045B17f2390D4a3b844Bc454e4438f912', sym: 'ETH', rate: 3412.65 }
+      };
+
+      function updateWalletRailUI() {
+        var gw = document.getElementById('wallet-gateway').value;
+        var isDep = state.walletTab === 'deposit';
+        var isMpesa = gw === 'M-Pesa STK Push';
+        var isCrypto = gw === 'Crypto On-Chain' || gw === 'Coinbase Commerce';
+        var amt = parseFloat(document.getElementById('wallet-amount').value) || 0;
+
+        document.getElementById('rail-mpesa').classList.toggle('hidden', !isMpesa);
+        document.getElementById('rail-crypto').classList.toggle('hidden', !isCrypto);
+        document.getElementById('crypto-deposit-box').classList.toggle('hidden', !isDep);
+
+        var kesEst = Math.round(amt * 129.5);
+        document.getElementById('mpesa-kes-est').textContent = 'KES ' + kesEst.toLocaleString('en-US');
+
+        var net = document.getElementById('crypto-network').value;
+        var cInfo = cryptoAddresses[net] || cryptoAddresses['USDT-TRC20'];
+        document.getElementById('crypto-address').textContent = cInfo.addr;
+        var cAmt = cInfo.rate > 1 ? (amt / cInfo.rate).toFixed(6) : amt.toFixed(2);
+        document.getElementById('crypto-est-amt').textContent = '≈ ' + cAmt + ' ' + cInfo.sym;
+
+        var destInput = document.getElementById('wallet-dest');
+        if (isMpesa) {
+          destInput.value = 'M-Pesa ' + document.getElementById('mpesa-phone').value;
+          document.getElementById('confirm-wallet-label').textContent = isDep ? 'Send M-Pesa STK Push' : 'Withdraw to M-Pesa';
+        } else if (isCrypto) {
+          destInput.value = isDep ? (cInfo.sym + ' (' + net + ')') : cInfo.addr;
+          document.getElementById('confirm-wallet-label').textContent = isDep ? 'I Have Sent ' + cInfo.sym : 'Request Crypto Withdrawal';
+        } else {
+          if (destInput.value.indexOf('M-Pesa') === 0 || destInput.value.indexOf('0x') === 0 || destInput.value.indexOf('TX9') === 0 || destInput.value.indexOf('bc1') === 0) {
+            destInput.value = 'Visa •••• 4242 (Verified)';
+          }
+          document.getElementById('confirm-wallet-label').textContent = isDep ? 'Confirm Deposit' : 'Request Withdrawal';
+        }
+      }
+
+      function openWallet(tab) {
+        state.walletTab = tab || 'deposit';
+        var isDep = state.walletTab === 'deposit';
+        document.getElementById('wtab-deposit').className = isDep
+          ? 'py-1.5 rounded-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg'
+          : 'py-1.5 rounded-sm text-light-on-surface-variant font-label text-label-lg';
+        document.getElementById('wtab-withdraw').className = !isDep
+          ? 'py-1.5 rounded-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg'
+          : 'py-1.5 rounded-sm text-light-on-surface-variant font-label text-label-lg';
+        document.getElementById('wallet-dest-label').textContent = isDep ? 'Funding Source / Reference' : 'Destination Account / Wallet';
+        updateWalletRailUI();
+        walletModal.showModal();
+      }
+
+      document.getElementById('wallet-gateway').addEventListener('change', updateWalletRailUI);
+      document.getElementById('wallet-amount').addEventListener('input', updateWalletRailUI);
+      document.getElementById('mpesa-phone').addEventListener('input', updateWalletRailUI);
+      document.getElementById('crypto-network').addEventListener('change', updateWalletRailUI);
+      document.getElementById('btn-copy-crypto').addEventListener('click', function () {
+        var addr = document.getElementById('crypto-address').textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addr).catch(function () {});
+        showToast('Deposit address copied: ' + addr.slice(0, 12) + '...');
+      });
+
+      document.getElementById('btn-open-wallet').addEventListener('click', function () { openWallet('deposit'); });
+      document.getElementById('quick-deposit').addEventListener('click', function () { openWallet('deposit'); });
+      document.getElementById('quick-withdraw').addEventListener('click', function () { openWallet('withdraw'); });
+      document.getElementById('wtab-deposit').addEventListener('click', function () { openWallet('deposit'); });
+      document.getElementById('wtab-withdraw').addEventListener('click', function () { openWallet('withdraw'); });
+      document.getElementById('close-wallet-modal').addEventListener('click', function () { walletModal.close(); });
+      document.getElementById('cancel-wallet-modal').addEventListener('click', function () { walletModal.close(); });
+
+      // M-Pesa STK Push Modal
+      var mpesaStkModal = document.getElementById('mpesa-stk-modal');
+      var pendingStk = { amt: 0, phone: '' };
+      var stkTimer = null;
+      var stkSeconds = 60;
+
+      function genStkId() {
+        return 'ws_CO_' + Math.floor(100000000000 + Math.random() * 899999999999);
+      }
+
+      function genMpesaReceipt() {
+        var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        var out = 'UIL';
+        for (var i = 0; i < 7; i++) out += chars[Math.floor(Math.random() * chars.length)];
+        return out;
+      }
+
+      function stopStkTimer() {
+        if (stkTimer) { clearInterval(stkTimer); stkTimer = null; }
+      }
+
+      function startStkCountdown() {
+        stopStkTimer();
+        stkSeconds = 60;
+        var cdEl = document.getElementById('stk-countdown');
+        cdEl.textContent = stkSeconds + 's';
+        stkTimer = setInterval(function () {
+          stkSeconds -= 1;
+          if (stkSeconds <= 0) {
+            stopStkTimer();
+            cdEl.textContent = 'Expired';
+            document.getElementById('stk-status-title').textContent = 'STK Push timed out — click Resend Prompt';
+          } else {
+            cdEl.textContent = stkSeconds + 's';
+          }
+        }, 1000);
+      }
+
+      function openMpesaStkModal(amt, phone) {
+        pendingStk = { amt: amt, phone: phone };
+        document.getElementById('stk-phone-val').textContent = phone;
+        document.getElementById('stk-usd-val').textContent = fmtUSD(amt);
+        document.getElementById('stk-kes-val').textContent = 'KES ' + Math.round(amt * 129.5).toLocaleString('en-US');
+        document.getElementById('stk-checkout-id').textContent = genStkId();
+        document.getElementById('stk-status-title').textContent = 'Waiting for M-Pesa PIN on ' + phone;
+        document.getElementById('stk-receipt-row').classList.add('hidden');
+        document.getElementById('stk-step-2').className = 'px-2.5 py-2 rounded-sm bg-light-primary-tint text-light-on-primary-tint border border-light-primary font-label text-label-sm flex items-center gap-1.5';
+        document.getElementById('stk-step-3').className = 'px-2.5 py-2 rounded-sm bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm flex items-center gap-1.5';
+        var btnConfirm = document.getElementById('btn-stk-confirm');
+        btnConfirm.disabled = false;
+        btnConfirm.querySelector('span').textContent = 'Simulate Phone PIN';
+        startStkCountdown();
+        mpesaStkModal.showModal();
+      }
+
+      function closeMpesaStkModal() {
+        stopStkTimer();
+        mpesaStkModal.close();
+      }
+
+      document.getElementById('close-stk-modal').addEventListener('click', closeMpesaStkModal);
+      document.getElementById('btn-stk-cancel').addEventListener('click', closeMpesaStkModal);
+      document.getElementById('btn-stk-resend').addEventListener('click', function () {
+        document.getElementById('stk-checkout-id').textContent = genStkId();
+        document.getElementById('stk-status-title').textContent = 'Waiting for M-Pesa PIN on ' + pendingStk.phone;
+        startStkCountdown();
+        showToast('M-Pesa STK Push re-sent to ' + pendingStk.phone);
+      });
+      document.getElementById('btn-copy-stk-receipt').addEventListener('click', function () {
+        var code = document.getElementById('stk-receipt-val').textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).catch(function () {});
+        showToast('M-Pesa receipt copied: ' + code);
+      });
+      document.getElementById('btn-stk-confirm').addEventListener('click', function () {
+        stopStkTimer();
+        var receipt = genMpesaReceipt();
+        document.getElementById('stk-step-2').className = 'px-2.5 py-2 rounded-sm bg-gain-container text-on-gain-container border border-light-outline-variant font-label text-label-sm flex items-center gap-1.5';
+        document.getElementById('stk-step-3').className = 'px-2.5 py-2 rounded-sm bg-gain-container text-on-gain-container border border-light-outline-variant font-label text-label-sm flex items-center gap-1.5';
+        document.getElementById('stk-status-title').textContent = 'Payment authorized & credited to wallet';
+        document.getElementById('stk-countdown').textContent = 'Paid';
+        document.getElementById('stk-receipt-val').textContent = receipt;
+        document.getElementById('stk-receipt-row').classList.remove('hidden');
+        var btnConfirm = document.getElementById('btn-stk-confirm');
+        btnConfirm.disabled = true;
+        btnConfirm.querySelector('span').textContent = 'Confirmed';
+        state.cash += pendingStk.amt;
+        ledger.unshift({ type: 'Deposit', gateway: 'M-Pesa STK Push (' + receipt + ')', amount: '+' + fmtUSD(pendingStk.amt), status: 'Settled', time: 'Just now' });
+        updateAll();
+        showToast('M-Pesa STK Push confirmed · Receipt ' + receipt + ' (' + fmtUSD(pendingStk.amt) + ')');
+      });
+
+      // M-Pesa B2C Withdrawal Modal
+      var mpesaB2cModal = document.getElementById('mpesa-b2c-modal');
+      var pendingB2c = { amt: 0, phone: '' };
+
+      function openMpesaB2cModal(amt, phone) {
+        pendingB2c = { amt: amt, phone: phone };
+        var netKes = Math.max(0, Math.round(amt * 129.5) - 55);
+        document.getElementById('b2c-phone-val').textContent = phone;
+        document.getElementById('b2c-usd-val').textContent = fmtUSD(amt);
+        document.getElementById('b2c-kes-val').textContent = 'KES ' + netKes.toLocaleString('en-US');
+        document.getElementById('b2c-receipt-row').classList.add('hidden');
+        document.getElementById('b2c-step-2').className = 'px-2.5 py-2 rounded-sm bg-light-primary-tint text-light-on-primary-tint border border-light-primary font-label text-label-sm flex items-center gap-1.5';
+        document.getElementById('b2c-step-3').className = 'px-2.5 py-2 rounded-sm bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm flex items-center gap-1.5';
+        var btn = document.getElementById('btn-b2c-confirm');
+        btn.disabled = false;
+        btn.querySelector('span').textContent = 'Confirm B2C Payout';
+        mpesaB2cModal.showModal();
+      }
+
+      document.getElementById('close-b2c-modal').addEventListener('click', function () { mpesaB2cModal.close(); });
+      document.getElementById('btn-b2c-cancel').addEventListener('click', function () { mpesaB2cModal.close(); });
+      document.getElementById('btn-b2c-confirm').addEventListener('click', function () {
+        var otp = document.getElementById('b2c-modal-otp').value.trim();
+        if (otp.length < 6) { showToast('Enter your 6-digit 2FA code.'); return; }
+        var receipt = genMpesaReceipt();
+        var netKes = Math.max(0, Math.round(pendingB2c.amt * 129.5) - 55);
+        document.getElementById('b2c-step-2').className = 'px-2.5 py-2 rounded-sm bg-gain-container text-on-gain-container border border-light-outline-variant font-label text-label-sm flex items-center gap-1.5';
+        document.getElementById('b2c-step-3').className = 'px-2.5 py-2 rounded-sm bg-gain-container text-on-gain-container border border-light-outline-variant font-label text-label-sm flex items-center gap-1.5';
+        document.getElementById('b2c-receipt-val').textContent = receipt;
+        document.getElementById('b2c-receipt-row').classList.remove('hidden');
+        var btn = document.getElementById('btn-b2c-confirm');
+        btn.disabled = true;
+        btn.querySelector('span').textContent = 'Disbursed';
+        state.cash -= pendingB2c.amt;
+        ledger.unshift({ type: 'Withdrawal', gateway: 'M-Pesa B2C (' + receipt + ')', amount: '-' + fmtUSD(pendingB2c.amt), status: 'Settled', time: 'Just now' });
+        updateAll();
+        showToast('M-Pesa B2C payout sent: KES ' + netKes.toLocaleString('en-US') + ' (' + receipt + ')');
+      });
+
+      // Position Detail Modal
+      var posDetailModal = document.getElementById('position-detail-modal');
+      var activePosIdx = 0;
+
+      function openPosDetailModal(idx) {
+        activePosIdx = idx;
+        var pos = positions[idx];
+        if (!pos) return;
+        var inst = instruments.find(function (i) { return i.symbol === pos.symbol; });
+        var dec = inst.decimals;
+        var pnl = (pos.side === 'LONG' ? (inst.price - pos.entry) : (pos.entry - inst.price)) * pos.qty;
+        document.getElementById('pos-modal-title').textContent = pos.symbol + ' · Position Details';
+        var sideEl = document.getElementById('pos-modal-side');
+        sideEl.textContent = pos.side + ' · ' + pos.qty;
+        sideEl.className = pos.side === 'LONG'
+          ? 'px-2 py-0.5 rounded-full bg-gain-container text-on-gain-container font-mono text-mono-sm'
+          : 'px-2 py-0.5 rounded-full bg-loss-container text-on-loss-container font-mono text-mono-sm';
+        document.getElementById('pm-entry').textContent = fmtPrice(pos.entry, dec);
+        document.getElementById('pm-mark').textContent = fmtPrice(inst.price, dec);
+        var pnlEl = document.getElementById('pm-pnl');
+        pnlEl.textContent = (pnl >= 0 ? '+' : '-') + fmtUSD(Math.abs(pnl));
+        pnlEl.className = 'font-mono text-mono-sm font-bold tabular-nums ' + (pnl >= 0 ? 'text-gain' : 'text-loss');
+        document.getElementById('pm-tp').value = (pos.tp || (pos.side === 'LONG' ? pos.entry * 1.06 : pos.entry * 0.94)).toFixed(dec);
+        document.getElementById('pm-sl').value = (pos.sl || (pos.side === 'LONG' ? pos.entry * 0.97 : pos.entry * 1.03)).toFixed(dec);
+        document.getElementById('pm-fill').textContent = 'ORD-' + (94820 + idx) + ' · Kestrel Prime LP · 0.01% slippage';
+        posDetailModal.showModal();
+      }
+
+      document.getElementById('close-pos-modal').addEventListener('click', function () { posDetailModal.close(); });
+      document.getElementById('btn-pm-cancel').addEventListener('click', function () { posDetailModal.close(); });
+      document.getElementById('btn-pm-save').addEventListener('click', function () {
+        var pos = positions[activePosIdx];
+        if (!pos) return;
+        pos.tp = parseFloat(document.getElementById('pm-tp').value) || pos.tp;
+        pos.sl = parseFloat(document.getElementById('pm-sl').value) || pos.sl;
+        posDetailModal.close();
+        showToast('TP/SL updated for ' + pos.symbol);
+      });
+      document.getElementById('btn-pm-close-pos').addEventListener('click', function () {
+        var pos = positions[activePosIdx];
+        if (!pos) return;
+        var inst = instruments.find(function (i) { return i.symbol === pos.symbol; });
+        var pnl = (pos.side === 'LONG' ? (inst.price - pos.entry) : (pos.entry - inst.price)) * pos.qty;
+        state.cash += (pos.entry * pos.qty * (inst.cls === 'Forex' ? 0.05 : 0.25)) + pnl;
+        positions.splice(activePosIdx, 1);
+        posDetailModal.close();
+        showToast('Closed ' + pos.symbol + ' (' + (pnl >= 0 ? '+' : '-') + fmtUSD(Math.abs(pnl)) + ')');
+        updateAll();
+      });
+
+      document.getElementById('confirm-wallet-action').addEventListener('click', function () {
+        var amt = parseFloat(document.getElementById('wallet-amount').value) || 0;
+        var gw = document.getElementById('wallet-gateway').value;
+        if (amt < 10) { showToast('Minimum amount is $10.00'); return; }
+        if (state.walletTab === 'withdraw' && amt > state.cash) { showToast('Insufficient available cash.'); return; }
+        var phone = document.getElementById('mpesa-phone').value.trim();
+        if (gw === 'M-Pesa STK Push' && phone.length < 9) {
+          showToast('Enter a valid Safaricom M-Pesa phone number.');
+          return;
+        }
+        if (gw === 'M-Pesa STK Push') {
+          walletModal.close();
+          if (state.walletTab === 'deposit') openMpesaStkModal(amt, phone);
+          else openMpesaB2cModal(amt, phone);
+          return;
+        }
+        var labelGw = gw === 'Crypto On-Chain' ? ('Crypto (' + document.getElementById('crypto-network').value + ')') : gw;
+        if (state.walletTab === 'deposit') {
+          state.cash += amt;
+          ledger.unshift({ type: 'Deposit', gateway: labelGw, amount: '+' + fmtUSD(amt), status: 'Settled', time: 'Just now' });
+          showToast('Deposited ' + fmtUSD(amt) + ' via ' + labelGw);
+        } else {
+          state.cash -= amt;
+          ledger.unshift({ type: 'Withdrawal', gateway: labelGw, amount: '-' + fmtUSD(amt), status: 'Queued', time: 'Just now' });
+          showToast('Withdrawal of ' + fmtUSD(amt) + ' requested via ' + labelGw);
+        }
+        walletModal.close();
+        updateAll();
+      });
+
+      // Gateways Modal
+      var gatewaysModal = document.getElementById('gateways-modal');
+      function openGateways() { renderGateways(); gatewaysModal.showModal(); }
+      document.getElementById('btn-open-gateways').addEventListener('click', openGateways);
+      document.getElementById('quick-api').addEventListener('click', openGateways);
+      document.getElementById('close-gateways-modal').addEventListener('click', function () { gatewaysModal.close(); });
+      document.getElementById('cancel-gateways-modal').addEventListener('click', function () { gatewaysModal.close(); });
+      document.getElementById('save-gateways-modal').addEventListener('click', function () {
+        gateways.forEach(function (gw, idx) {
+          var pub = document.querySelector('[data-gw-pub="' + idx + '"]');
+          var sec = document.querySelector('[data-gw-sec="' + idx + '"]');
+          if (pub) gw.pubKey = pub.value;
+          if (sec) gw.secKey = sec.value;
+        });
+        gatewaysModal.close();
+        showToast('Payment Gateway API keys saved.');
+      });
+
+      // --- Live Simulated Market Ticks (1.2s) ---
+      for (var rt = 0; rt < 8; rt++) pushRecentTrade(getActiveInst());
+      setInterval(function () {
+        instruments.forEach(function (inst) {
+          var vol = inst.cls === 'Forex' ? 0.0005 : 0.0018;
+          var delta = (Math.random() - 0.49) * inst.price * vol;
+          inst.price = Math.max(0.0001, inst.price + delta);
+          inst.change = inst.change + (delta / inst.price) * 100;
+          var arr = candlesMap[inst.symbol];
+          var last = arr[arr.length - 1];
+          last.close = inst.price;
+          if (inst.price > last.high) last.high = inst.price;
+          if (inst.price < last.low) last.low = inst.price;
+        });
+        pushRecentTrade(getActiveInst());
+        updateAll();
+      }, 1200);
+
+      // --- In-Page View Switching (Terminal <-> Portfolio Analytics) & Equity Chart ---
+      var activeEqTf = '30D';
+      var eqSeriesMap = {
+        '7D': [144200, 145100, 144800, 147300, 148900, 149500, 151297],
+        '30D': [131700, 132900, 134100, 133200, 136400, 138900, 137500, 140200, 142800, 144100, 143500, 146800, 148900, 151297],
+        '90D': [118400, 121000, 120200, 125600, 129800, 128400, 133900, 137200, 141000, 144800, 147200, 151297],
+        '1Y': [96000, 102400, 108900, 105200, 114800, 121500, 128900, 134200, 139600, 145100, 151297]
+      };
+
+      function drawEquityChart() {
+        var canvas = document.getElementById('equity-chart');
+        if (!canvas) return;
+        var rect = canvas.getBoundingClientRect();
+        if (rect.width === 0) return;
+        var dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.max(300, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(220, Math.floor(rect.height * dpr));
+        var ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+        var W = rect.width, H = rect.height;
+        var pts = eqSeriesMap[activeEqTf] || eqSeriesMap['30D'];
+        var padL = 14, padR = 72, padT = 16, padB = 26;
+        var plotW = W - padL - padR, plotH = H - padT - padB;
+        var minV = Math.min.apply(null, pts) * 0.985;
+        var maxV = Math.max.apply(null, pts) * 1.015;
+        var range = (maxV - minV) || 1;
+        function yOf(v) { return padT + plotH - ((v - minV) / range) * plotH; }
+        var stepX = plotW / (pts.length - 1);
+        ctx.clearRect(0, 0, W, H);
+        ctx.strokeStyle = '#E0E3E7';
+        ctx.fillStyle = '#434655';
+        ctx.font = '11px "Space Mono", monospace';
+        for (var g = 0; g <= 4; g++) {
+          var py = padT + (plotH / 4) * g;
+          var val = maxV - (range / 4) * g;
+          ctx.beginPath(); ctx.moveTo(padL, py); ctx.lineTo(W - padR, py); ctx.stroke();
+          ctx.fillText('$' + Math.round(val).toLocaleString('en-US'), W - padR + 6, py + 4);
+        }
+        ctx.beginPath();
+        pts.forEach(function (v, i) {
+          var x = padL + i * stepX, y = yOf(v);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.strokeStyle = '#0037B0';
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+        ctx.lineTo(padL + (pts.length - 1) * stepX, padT + plotH);
+        ctx.lineTo(padL, padT + plotH);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(0, 55, 176, 0.08)';
+        ctx.fill();
+        var lastY = yOf(pts[pts.length - 1]);
+        ctx.fillStyle = '#116A3C';
+        ctx.fillRect(W - padR + 2, lastY - 9, padR - 4, 18);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText('$' + pts[pts.length - 1].toLocaleString('en-US'), W - padR + 6, lastY + 4);
+      }
+
+      function switchMainView(view) {
+        var isPort = view === 'portfolio';
+        document.getElementById('view-terminal').classList.toggle('hidden', isPort);
+        document.getElementById('view-portfolio').classList.toggle('hidden', !isPort);
+        var navBtn = document.getElementById('nav-view-portfolio');
+        if (navBtn) {
+          navBtn.className = isPort
+            ? 'px-3 py-1 rounded-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-md transition-colors duration-state-change'
+            : 'px-3 py-1 rounded-sm text-light-on-surface-variant font-label text-label-md hover:text-light-primary transition-colors duration-state-change';
+        }
+        document.getElementById('mob-nav-terminal').className = 'py-2 flex flex-col items-center gap-0.5 font-label text-label-sm ' + (!isPort ? 'text-light-primary' : 'text-light-on-surface-variant');
+        document.getElementById('mob-nav-portfolio').className = 'py-2 flex flex-col items-center gap-0.5 font-label text-label-sm ' + (isPort ? 'text-light-primary' : 'text-light-on-surface-variant');
+        if (isPort) drawEquityChart(); else drawChart();
+      }
+
+      document.getElementById('nav-view-portfolio').addEventListener('click', function () {
+        var isHidden = document.getElementById('view-portfolio').classList.contains('hidden');
+        switchMainView(isHidden ? 'portfolio' : 'terminal');
+      });
+      document.getElementById('btn-back-terminal').addEventListener('click', function () { switchMainView('terminal'); });
+      document.getElementById('mob-nav-terminal').addEventListener('click', function () { switchMainView('terminal'); });
+      document.getElementById('mob-nav-portfolio').addEventListener('click', function () { switchMainView('portfolio'); });
+      document.getElementById('mob-nav-wallet').addEventListener('click', function () { openWallet('deposit'); });
+      document.getElementById('mob-nav-api').addEventListener('click', openGateways);
+
+      document.querySelectorAll('.eq-tf-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          activeEqTf = b.getAttribute('data-eq-tf');
+          document.querySelectorAll('.eq-tf-btn').forEach(function (x) {
+            x.className = x === b
+              ? 'eq-tf-btn px-2.5 py-1 rounded-sm font-mono text-mono-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-bold'
+              : 'eq-tf-btn px-2.5 py-1 rounded-sm font-mono text-mono-sm text-light-on-surface-variant hover:text-light-on-surface';
+          });
+          drawEquityChart();
+        });
+      });
+
+      window.addEventListener('resize', function () { drawChart(); drawEquityChart(); });
+      updateAll();
+    })();
+  </script>
+
+
+</body></html>
